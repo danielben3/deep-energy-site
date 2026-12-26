@@ -272,17 +272,18 @@ window.DEEP_ENERGY_DATA = {
       }
     },
     {
-      image: 'images/crust-layers-cutaway.jpg',
+      image: 'images/lifecycle-3-thermosiphon.jpg',
       title: { en: '3. Thermosiphon Circulation', he: '3. סחרור תרמוסיפון טבעי' },
       badge: '220 °C · 0% Water Loss',
       pins: [
-        { tx: 54, ty: 24, lx: 76, ly: 18, side: 'right', label: { en: 'Surface ORC Station', he: 'תחנת ORC עילית' } },
-        { tx: 60, ty: 48, lx: 77, ly: 48, side: 'right', label: { en: 'Thermosiphon Buoyancy', he: 'סחרור תרמוסיפון טבעי' } },
-        { tx: 46, ty: 75, lx: 23, ly: 76, side: 'left', label: { en: '220+ °C Deep Basalt', he: 'בזלת עמוקה 220+ °C' } }
+        { tx: 52.5, ty: 17.5, lx: 52, ly: 6.5, side: 'top', label: { en: 'Air-Cooled Binary ORC Module', he: 'מודול Binary ORC מקורר אוויר' } },
+        { tx: 36.5, ty: 44, lx: 19, ly: 43, side: 'left', label: { en: 'Cold Injection Leg', he: 'זרוע הזרקה קרה' } },
+        { tx: 67.2, ty: 40, lx: 81.5, ly: 40, side: 'right', label: { en: 'Hot Buoyant Ascent', he: 'עליית תרמוסיפון חמה' } },
+        { tx: 55, ty: 71, lx: 81, ly: 72, side: 'right', label: { en: '220+ °C Basalt Loops', he: 'לולאות בזלת 220+ °C' } }
       ],
       desc: {
-        en: 'Cool working fluid descends the injection leg, absorbs conductive deep-crust heat across the sealed basalt loop, and rises naturally by density buoyancy—requiring minimal pumping power.',
-        he: 'נוזל עבודה קר יורד בזרוע ההזרקה, סופג חום הולכתי בבזלת העמוקה ועולה בטבעיות בכוח הציפה התרמית — באפס אובדן מים.'
+        en: 'Once the sealed multilateral basalt loop is completed, cool dense working fluid descends the injection leg, absorbs 220+ °C conductive heat across all three horizontal loops, and rises naturally by thermosiphon buoyancy directly into the compact, zero-emission air-cooled Binary ORC module on the pad.',
+        he: 'עם השלמת הלולאה הרב-זרועית בבזלת, נוזל עבודה קר וצפוף יורד בזרוע ההזרקה, סופג חום הולכתי של 220+ °C לאורך שלוש הזרועות האופקיות, ועולה בטבעיות בכוח הציפה התרמית ישירות אל מודול ה-Binary ORC הקומפקטי ומקורר האוויר שעל המשטח — ללא ארובות וללא איבוד מים.'
       }
     },
     {
@@ -724,10 +725,10 @@ window.DEEP_ENERGY_DATA = {
       'diorama.title': '2.5D Earth Crust & Thermal Strata',
       'diorama.lead': 'Move your cursor across the geological cutaway to inspect the 2.5D depth planes, and select any stratum to see how Deep Energy drills and seals each zone.',
       'pano.title': 'Panoramic 2.5D Geothermal Lifecycle',
-      'pano.lead': 'Pan, zoom, and adjust 2.5D parallax depth or daylight lighting to explore the complete closed-loop geothermal lifecycle from Gyrotron basalt drilling to 24/7 clean power.',
+      'pano.lead': 'Glide smoothly from left to right across one continuous animated geothermal world—from Gyrotron basalt drilling on the left to 24/7 clean power delivery on the right.',
       'pano.play': '▶ Guided Tour',
       'pano.pause': '⏸ Pause Tour',
-      'pano.pan': '2.5D Angle',
+      'pano.pan': 'World Pan (L → R)',
       'pano.zoom': 'Zoom',
       'pano.depth': 'Brightness',
       'pano.next': 'Next Stage →',
@@ -813,10 +814,10 @@ window.DEEP_ENERGY_DATA = {
       'diorama.title': 'הדמיית 2.5D: שכבות קרום כדור הארץ והחום העמוק',
       'diorama.lead': 'הזיזו את הסמן על פני החתך הגיאולוגי כדי לחוות את עומק השכבות ב-2.5D, ולחצו על כל שכבה לבדיקת הטמפרטורה ואופן הקידוח והאיטום.',
       'pano.title': 'מבט פנורמי 2.5D: מחזור החיים הגיאותרמי המלא',
-      'pano.lead': 'גללו הצידה, התקרבו, ושלטו בעומק ה-2.5D ובתאורת היום כדי לבחון את כל מחזור החיים הגיאותרמי — מקידוח הג׳יירוטרון בבזלת ועד אספקת חשמל 24/7.',
-      'pano.play': '▶ סיור פנורמי',
+      'pano.lead': 'נווטו ברציפות משמאל לימין לאורך עולם גיאותרמי חי ואחיד — מקידוח הג׳יירוטרון בבזלת בקצה השמאלי ועד אספקת חשמל 24/7 בקצה הימני.',
+      'pano.play': '▶ סיור רציף',
       'pano.pause': '⏸ עצור סיור',
-      'pano.pan': 'זווית 2.5D',
+      'pano.pan': 'תנועה בעולם (שמאל ← ימין)',
       'pano.zoom': 'זום',
       'pano.depth': 'בהירות',
       'pano.next': 'לשלב הבא ←',

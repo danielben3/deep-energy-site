@@ -321,14 +321,15 @@
     });
   }
 
-  // 3d-bis. Interactive 2.5D Photorealistic 3D Geothermal Lifecycle Tabs
+  // 3d-bis. Continuous Left-to-Right 5-Panel Panoramic 2.5D Geothermal World + Live Physics FX
   const panoStagesEl = document.getElementById('pano-stages');
   const panoProgressEl = document.getElementById('pano-progress-fill');
-  const panoCardEl = document.getElementById('pano-3d-card');
-  const panoImgEl = document.getElementById('pano-stage-img');
-  const panoPinsEl = document.getElementById('pano-stage-pins');
-  const panoAngleEl = document.getElementById('pano-angle');
-  const panoAngleVal = document.getElementById('pano-angle-val');
+  const panoViewportEl = document.getElementById('pano-viewport');
+  const panoZoomStageEl = document.getElementById('pano-zoom-stage');
+  const panoWorldTrackEl = document.getElementById('pano-world-track');
+  const panoMinimapEl = document.getElementById('pano-world-minimap');
+  const panoPanEl = document.getElementById('pano-pan');
+  const panoPanVal = document.getElementById('pano-pan-val');
   const panoZoomEl = document.getElementById('pano-zoom');
   const panoZoomVal = document.getElementById('pano-zoom-val');
   const panoBrightEl = document.getElementById('pano-bright');
@@ -341,56 +342,62 @@
   const panoBadgeEl = document.getElementById('pano-stage-badge');
   let panoTourTimer = null;
   let panoLabelsHidden = false;
+  let panoWorldPct = 0; // 0 (far left, stage 1) .. 100 (far right, stage 5)
+  let panoWorldBuilt = false;
+  let panoFxInstance = null;
+  let panoPanelImgs = [];
+  let panoPanelPinLayers = [];
 
-  function applyPanoControls() {
-    if (!panoCardEl) return;
-    const angle = panoAngleEl ? parseFloat(panoAngleEl.value) : 0;
-    const zoom = panoZoomEl ? parseFloat(panoZoomEl.value) : 1;
-    const bright = panoBrightEl ? parseFloat(panoBrightEl.value) : 1.12;
-    if (panoAngleVal) panoAngleVal.textContent = `${angle}°`;
-    if (panoZoomVal) panoZoomVal.textContent = `${zoom.toFixed(2)}x`;
-    if (panoBrightVal) panoBrightVal.textContent = `${Math.round(bright * 100)}%`;
-    panoCardEl.style.transform = `scale(${zoom}) rotateY(${angle}deg)`;
-    if (panoImgEl) panoImgEl.style.filter = `brightness(${bright}) contrast(1.04)`;
-  }
+  function buildPanoWorldOnce() {
+    if (panoWorldBuilt || !panoWorldTrackEl || !DATA.panoramaStages) return;
+    panoWorldBuilt = true;
+    panoWorldTrackEl.innerHTML = '';
+    panoPanelImgs = [];
+    panoPanelPinLayers = [];
+    const fxCanvases = [];
+    const stages = DATA.panoramaStages;
+    const svgNS = 'http://www.w3.org/2000/svg';
 
-  function renderPanoramaUI() {
-    if (!panoStagesEl || !DATA.panoramaStages) return;
-    panoStagesEl.innerHTML = '';
-    DATA.panoramaStages.forEach((st, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `pano-stage-btn${idx === activePanoStage ? ' is-active' : ''}`;
-      btn.textContent = st.title[currentLang];
-      btn.addEventListener('click', () => {
-        stopPanoTour();
-        activePanoStage = idx;
-        renderPanoramaUI();
-      });
-      panoStagesEl.appendChild(btn);
-    });
+    stages.forEach((st, idx) => {
+      const panel = document.createElement('div');
+      panel.className = 'pano-world-panel';
+      panel.dataset.stageIdx = String(idx);
 
-    const cur = DATA.panoramaStages[activePanoStage] || DATA.panoramaStages[0];
-    if (panoProgressEl) {
-      panoProgressEl.style.width = `${((activePanoStage + 1) / DATA.panoramaStages.length) * 100}%`;
-    }
-    if (panoImgEl && cur.image) {
-      panoImgEl.src = cur.image;
-      panoImgEl.alt = cur.title[currentLang];
-    }
-    if (panoPinsEl) {
-      panoPinsEl.innerHTML = '';
-      panoPinsEl.classList.toggle('is-labels-hidden', panoLabelsHidden);
-      const pins = cur.pins || [];
+      const img = document.createElement('img');
+      img.src = st.image;
+      img.alt = st.title[currentLang];
+      img.width = 1600;
+      img.height = 900;
+      img.draggable = false;
+      panel.appendChild(img);
+      panoPanelImgs.push(img);
 
-      const svgNS = 'http://www.w3.org/2000/svg';
+      // Live 60fps Canvas Physics FX layer synced to this panel
+      const fxCanvas = document.createElement('canvas');
+      fxCanvas.className = 'pano-panel-fx';
+      fxCanvas.setAttribute('aria-hidden', 'true');
+      panel.appendChild(fxCanvas);
+      fxCanvases.push(fxCanvas);
+
+      // Continuous rightward energy/horizon seam bridge connecting this panel to the next panel
+      if (idx < stages.length - 1) {
+        const bridge = document.createElement('div');
+        bridge.className = 'pano-seam-bridge';
+        bridge.setAttribute('aria-hidden', 'true');
+        bridge.innerHTML = '<span class="pano-seam-pulse"></span>';
+        panel.appendChild(bridge);
+      }
+
+      // Margin-anchored SVG leader-line callouts for this panel
+      const pinLayer = document.createElement('div');
+      pinLayer.className = 'pano-panel-pins';
       const svg = document.createElementNS(svgNS, 'svg');
       svg.setAttribute('class', 'pano-callout-svg');
       svg.setAttribute('viewBox', '0 0 100 100');
       svg.setAttribute('preserveAspectRatio', 'none');
       svg.setAttribute('aria-hidden', 'true');
 
-      pins.forEach((pin) => {
+      (st.pins || []).forEach((pin) => {
         const line = document.createElementNS(svgNS, 'line');
         line.setAttribute('class', 'pano-callout-line');
         line.setAttribute('x1', String(pin.tx));
@@ -400,23 +407,120 @@
         line.setAttribute('vector-effect', 'non-scaling-stroke');
         svg.appendChild(line);
       });
-      panoPinsEl.appendChild(svg);
+      pinLayer.appendChild(svg);
 
-      pins.forEach((pin) => {
+      (st.pins || []).forEach((pin, pIdx) => {
         const dot = document.createElement('span');
         dot.className = 'pano-callout-dot';
         dot.style.left = `${pin.tx}%`;
         dot.style.top = `${pin.ty}%`;
-        panoPinsEl.appendChild(dot);
+        pinLayer.appendChild(dot);
 
         const label = document.createElement('span');
         label.className = `pano-callout-label is-side-${pin.side || 'right'}`;
         label.style.left = `${pin.lx}%`;
         label.style.top = `${pin.ly}%`;
+        label.dataset.pinIdx = String(pIdx);
         label.textContent = pin.label[currentLang];
-        panoPinsEl.appendChild(label);
+        pinLayer.appendChild(label);
+      });
+
+      panel.appendChild(pinLayer);
+      panoPanelPinLayers.push(pinLayer);
+      panoWorldTrackEl.appendChild(panel);
+    });
+
+    if (panoMinimapEl) {
+      panoMinimapEl.innerHTML = stages
+        .map((_, idx) => `<span class="pano-mm-dot" data-mm-idx="${idx}"></span>`)
+        .join('') + '<span class="pano-mm-track"><span class="pano-mm-thumb" id="pano-mm-thumb"></span></span>';
+    }
+
+    if (typeof window.DeepEnergyPanoFX === 'function') {
+      panoFxInstance = window.DeepEnergyPanoFX(fxCanvases, () => activePanoStage);
+    }
+  }
+
+  function applyPanoCamera(instant) {
+    if (!panoWorldTrackEl || !DATA.panoramaStages) return;
+    const count = DATA.panoramaStages.length;
+    const maxShiftPct = ((count - 1) / count) * 100; // 80% for 5 panels
+    const shiftPct = (panoWorldPct / 100) * maxShiftPct;
+
+    panoWorldTrackEl.classList.toggle('is-dragging', Boolean(instant));
+    panoWorldTrackEl.style.transform = `translate3d(-${shiftPct.toFixed(3)}%, 0, 0)`;
+
+    const zoom = panoZoomEl ? parseFloat(panoZoomEl.value) : 1;
+    const bright = panoBrightEl ? parseFloat(panoBrightEl.value) : 1.12;
+    if (panoPanEl && document.activeElement !== panoPanEl) {
+      panoPanEl.value = String(Math.round(panoWorldPct * 2) / 2);
+    }
+    if (panoPanVal) panoPanVal.textContent = `${Math.round(panoWorldPct)}%`;
+    if (panoZoomVal) panoZoomVal.textContent = `${zoom.toFixed(2)}x`;
+    if (panoBrightVal) panoBrightVal.textContent = `${Math.round(bright * 100)}%`;
+
+    if (panoZoomStageEl) {
+      panoZoomStageEl.style.transform = `scale(${zoom})`;
+    }
+    panoPanelImgs.forEach((img) => {
+      img.style.filter = `brightness(${bright}) contrast(1.04)`;
+    });
+
+    const mmThumb = document.getElementById('pano-mm-thumb');
+    if (mmThumb) {
+      mmThumb.style.left = `${(panoWorldPct * 0.8).toFixed(2)}%`;
+    }
+    if (panoProgressEl) {
+      panoProgressEl.style.width = `${(20 + panoWorldPct * 0.8).toFixed(2)}%`;
+    }
+  }
+
+  function setPanoStage(idx, instant) {
+    const count = DATA.panoramaStages.length;
+    activePanoStage = Math.max(0, Math.min(count - 1, idx));
+    panoWorldPct = (activePanoStage / (count - 1)) * 100;
+    renderPanoramaUI(instant);
+  }
+
+  function renderPanoramaUI(instant) {
+    if (!panoStagesEl || !DATA.panoramaStages) return;
+    buildPanoWorldOnce();
+
+    panoStagesEl.innerHTML = '';
+    DATA.panoramaStages.forEach((st, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `pano-stage-btn${idx === activePanoStage ? ' is-active' : ''}`;
+      btn.textContent = st.title[currentLang];
+      btn.addEventListener('click', () => {
+        stopPanoTour();
+        setPanoStage(idx, false);
+      });
+      panoStagesEl.appendChild(btn);
+    });
+
+    // Update localized callout labels & alt text across all 5 panels in place
+    DATA.panoramaStages.forEach((st, idx) => {
+      if (panoPanelImgs[idx]) panoPanelImgs[idx].alt = st.title[currentLang];
+      const pinLayer = panoPanelPinLayers[idx];
+      if (pinLayer) {
+        pinLayer.classList.toggle('is-labels-hidden', panoLabelsHidden);
+        pinLayer.querySelectorAll('.pano-callout-label').forEach((lbl) => {
+          const pIdx = Number(lbl.dataset.pinIdx);
+          if (st.pins && st.pins[pIdx]) {
+            lbl.textContent = st.pins[pIdx].label[currentLang];
+          }
+        });
+      }
+    });
+
+    if (panoMinimapEl) {
+      panoMinimapEl.querySelectorAll('.pano-mm-dot').forEach((dot, idx) => {
+        dot.classList.toggle('is-active', idx === activePanoStage);
       });
     }
+
+    const cur = DATA.panoramaStages[activePanoStage] || DATA.panoramaStages[0];
     if (panoTitleEl) panoTitleEl.textContent = cur.title[currentLang];
     if (panoDescEl) panoDescEl.textContent = cur.desc[currentLang];
     if (panoBadgeEl) panoBadgeEl.textContent = cur.badge;
@@ -426,7 +530,8 @@
     if (panoLabelsBtn) {
       panoLabelsBtn.textContent = t(panoLabelsHidden ? 'pano.showLabels' : 'pano.hideLabels');
     }
-    applyPanoControls();
+    applyPanoCamera(instant);
+    if (panoFxInstance) panoFxInstance.resize();
   }
 
   function stopPanoTour() {
@@ -437,19 +542,83 @@
     }
   }
 
-  if (panoCardEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    panoCardEl.addEventListener('mousemove', (e) => {
-      const rect = panoCardEl.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      const zoom = panoZoomEl ? parseFloat(panoZoomEl.value) : 1;
-      panoCardEl.style.transform = `scale(${zoom}) rotateY(${(nx * 12).toFixed(2)}deg) rotateX(${(-ny * 8).toFixed(2)}deg)`;
+  // Continuous world scrubbing via World Pan slider (0% far left -> 100% far right)
+  if (panoPanEl) {
+    panoPanEl.addEventListener('input', () => {
+      stopPanoTour();
+      panoWorldPct = parseFloat(panoPanEl.value);
+      const count = DATA.panoramaStages.length;
+      const nearest = Math.round((panoWorldPct / 100) * (count - 1));
+      if (nearest !== activePanoStage) {
+        activePanoStage = nearest;
+        renderPanoramaUI(true);
+      } else {
+        applyPanoCamera(true);
+      }
     });
-    panoCardEl.addEventListener('mouseleave', applyPanoControls);
   }
 
-  [panoAngleEl, panoZoomEl, panoBrightEl].forEach((el) => {
-    if (el) el.addEventListener('input', applyPanoControls);
+  // Interactive mouse/touch horizontal drag across the continuous 5-panel world
+  if (panoViewportEl) {
+    let dragActive = false;
+    let dragStartX = 0;
+    let dragStartPct = 0;
+
+    panoViewportEl.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      stopPanoTour();
+      dragActive = true;
+      dragStartX = e.clientX;
+      dragStartPct = panoWorldPct;
+      panoViewportEl.classList.add('is-dragging');
+      if (panoViewportEl.setPointerCapture) panoViewportEl.setPointerCapture(e.pointerId);
+    });
+
+    panoViewportEl.addEventListener('pointermove', (e) => {
+      if (dragActive) {
+        const dx = e.clientX - dragStartX;
+        const vpW = Math.max(300, panoViewportEl.clientWidth);
+        const count = DATA.panoramaStages.length;
+        const deltaPct = (-dx / vpW) * (100 / (count - 1));
+        panoWorldPct = Math.max(0, Math.min(100, dragStartPct + deltaPct));
+        const nearest = Math.round((panoWorldPct / 100) * (count - 1));
+        if (nearest !== activePanoStage) {
+          activePanoStage = nearest;
+          renderPanoramaUI(true);
+        } else {
+          applyPanoCamera(true);
+        }
+        return;
+      }
+      // Subtle 2.5D perspective hover tilt when not dragging
+      if (panoZoomStageEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const rect = panoViewportEl.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        const zoom = panoZoomEl ? parseFloat(panoZoomEl.value) : 1;
+        panoZoomStageEl.style.transform = `scale(${zoom}) rotateY(${(nx * 5).toFixed(2)}deg) rotateX(${(-ny * 3.5).toFixed(2)}deg)`;
+      }
+    });
+
+    const endDrag = () => {
+      if (!dragActive) return;
+      dragActive = false;
+      panoViewportEl.classList.remove('is-dragging');
+      // Smoothly glide-snap to the nearest stage
+      const count = DATA.panoramaStages.length;
+      const nearest = Math.round((panoWorldPct / 100) * (count - 1));
+      setPanoStage(nearest, false);
+    };
+
+    panoViewportEl.addEventListener('pointerup', endDrag);
+    panoViewportEl.addEventListener('pointercancel', endDrag);
+    panoViewportEl.addEventListener('mouseleave', () => {
+      if (!dragActive) applyPanoCamera(false);
+    });
+  }
+
+  [panoZoomEl, panoBrightEl].forEach((el) => {
+    if (el) el.addEventListener('input', () => applyPanoCamera(true));
   });
 
   if (panoPlayBtn) {
@@ -458,9 +627,9 @@
         stopPanoTour();
       } else {
         panoTourTimer = setInterval(() => {
-          activePanoStage = (activePanoStage + 1) % DATA.panoramaStages.length;
-          renderPanoramaUI();
-        }, 3500);
+          const next = (activePanoStage + 1) % DATA.panoramaStages.length;
+          setPanoStage(next, false);
+        }, 4200);
         panoPlayBtn.textContent = t('pano.pause');
       }
     });
@@ -469,7 +638,9 @@
   if (panoLabelsBtn) {
     panoLabelsBtn.addEventListener('click', () => {
       panoLabelsHidden = !panoLabelsHidden;
-      if (panoPinsEl) panoPinsEl.classList.toggle('is-labels-hidden', panoLabelsHidden);
+      panoPanelPinLayers.forEach((layer) => {
+        layer.classList.toggle('is-labels-hidden', panoLabelsHidden);
+      });
       panoLabelsBtn.textContent = t(panoLabelsHidden ? 'pano.showLabels' : 'pano.hideLabels');
     });
   }
@@ -477,8 +648,8 @@
   if (panoNextBtn) {
     panoNextBtn.addEventListener('click', () => {
       stopPanoTour();
-      activePanoStage = (activePanoStage + 1) % DATA.panoramaStages.length;
-      renderPanoramaUI();
+      const next = (activePanoStage + 1) % DATA.panoramaStages.length;
+      setPanoStage(next, false);
     });
   }
 

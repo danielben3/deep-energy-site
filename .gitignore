@@ -2,5 +2,6 @@
 Thumbs.db
 .netlify/
 .vercel/
+.agents/
 node_modules/
 *.log

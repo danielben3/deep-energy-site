@@ -1903,10 +1903,18 @@ html[data-theme="light"] .sim3d-hint {
   max-height: 640px;
   overflow: hidden;
   background-color: #181A1F;
-  perspective: 1250px;
+  perspective: 1400px;
+  direction: ltr;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
 }
 
-.pano-3d-card {
+.pano-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.pano-zoom-stage {
   position: relative;
   width: 100%;
   height: 100%;
@@ -1915,24 +1923,165 @@ html[data-theme="light"] .sim3d-hint {
   will-change: transform;
 }
 
-.pano-3d-card img {
+.pano-world-track {
+  display: flex;
+  flex-direction: row;
+  width: 500%;
+  height: 100%;
+  transform: translate3d(0, 0, 0);
+  transition: transform 920ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.pano-world-track.is-dragging {
+  transition: none;
+}
+
+.pano-world-panel {
+  position: relative;
+  width: 20%;
+  height: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  background-color: #181A1F;
+}
+
+/* Soft studio-edge feathering so adjacent panels dissolve into one continuous world */
+.pano-world-panel::before,
+.pano-world-panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pano-world-panel::before {
+  left: 0;
+  background: linear-gradient(90deg, rgba(24, 26, 31, 0.92) 0%, rgba(24, 26, 31, 0) 100%);
+}
+
+.pano-world-panel::after {
+  right: 0;
+  background: linear-gradient(270deg, rgba(24, 26, 31, 0.92) 0%, rgba(24, 26, 31, 0) 100%);
+}
+
+.pano-world-panel:first-child::before,
+.pano-world-panel:last-child::after {
+  display: none;
+}
+
+.pano-world-panel img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 220ms var(--ease-out), filter 180ms var(--ease-out);
+  pointer-events: none;
+  transition: filter 180ms var(--ease-out);
+}
+
+.pano-panel-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Continuous rightward thermal/energy bridge across the seam between consecutive panels */
+.pano-seam-bridge {
+  position: absolute;
+  right: -6%;
+  top: 52%;
+  width: 14%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(242, 120, 48, 0) 0%, rgba(242, 120, 48, 0.55) 50%, rgba(242, 120, 48, 0) 100%);
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.pano-seam-pulse {
+  position: absolute;
+  top: -2px;
+  left: -30%;
+  width: 32%;
+  height: 6px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 224, 165, 0.95) 0%, rgba(242, 120, 48, 0.75) 55%, rgba(242, 120, 48, 0) 100%);
+  animation: panoSeamFlow 2.6s linear infinite;
+}
+
+@keyframes panoSeamFlow {
+  0% { left: -32%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 105%; opacity: 0; }
 }
 
 /* Margin-anchored leader-line callouts (zero overlap over 3D hardware) */
-#pano-stage-pins {
+.pano-panel-pins {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 5;
   transition: opacity 180ms var(--ease-out);
 }
 
-#pano-stage-pins.is-labels-hidden {
+.pano-panel-pins.is-labels-hidden {
   opacity: 0;
+}
+
+/* Minimal bottom world-position minimap bar */
+.pano-world-minimap {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  background-color: rgba(16, 18, 22, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.pano-mm-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.28);
+  transition: background-color 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.pano-mm-dot.is-active {
+  background-color: var(--accent);
+  transform: scale(1.35);
+}
+
+.pano-mm-track {
+  position: relative;
+  width: 72px;
+  height: 3px;
+  background-color: rgba(255, 255, 255, 0.16);
+  margin-left: 4px;
+}
+
+.pano-mm-thumb {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 20%;
+  height: 5px;
+  background-color: var(--accent);
+  transition: left 240ms var(--ease-out);
 }
 
 .pano-callout-svg {
@@ -1974,6 +2123,11 @@ html[data-theme="light"] .sim3d-hint {
   white-space: nowrap;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+}
+
+html[dir="rtl"] .pano-callout-label {
+  direction: rtl;
+  unicode-bidi: isolate;
 }
 
 .pano-callout-label.is-side-right {
