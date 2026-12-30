@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Deep Energy | Closed-Loop Geothermal Baseload Power</title>
-  <meta name="description" content="Deep Energy engineers sealed Closed-Loop Geothermal Systems delivering 24/7 carbon-free electricity and industrial heat with zero fracking.">
+  <title>Deep Energy | Clean, Reliable, Affordable Geothermal Power</title>
+  <meta name="description" content="Deep Energy engineers Gyrotron basalt drilling and sealed Closed-Loop Geothermal Systems delivering 24/7 clean electricity and industrial heat with zero fracking.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="home">
+  <a href="#top" class="skip-link" data-i18n="nav.skip">Skip to main content</a>
   <header class="site-header over-dark-hero" id="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand" aria-label="Deep Energy home">
+      <a href="index.html" class="brand" aria-label="Deep Energy home" data-i18n-aria="aria.brandHome">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
           <circle cx="12" cy="14" r="5.5" stroke="currentColor" stroke-width="1.5"/>
@@ -22,7 +25,7 @@
         <span class="brand-name">DEEP ENERGY</span>
       </a>
 
-      <nav class="main-nav" aria-label="Primary navigation">
+      <nav class="main-nav" aria-label="Primary navigation" data-i18n-aria="aria.primaryNav">
         <a href="index.html" class="is-active" data-i18n="nav.home">Home</a>
         <a href="technology.html" data-i18n="nav.technology">Technology</a>
         <a href="applications.html" data-i18n="nav.applications">Applications</a>
@@ -32,9 +35,11 @@
 
       <div class="header-actions">
         <button type="button" class="icon-toggle" data-toggle-lang aria-label="Switch language">עב</button>
-        <button type="button" class="icon-toggle" data-toggle-theme aria-label="Switch color theme">☀</button>
+        <button type="button" class="icon-toggle" data-toggle-theme aria-label="Switch to light mode">
+          <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
         <button type="button" class="btn-solid btn-header" data-open-modal="contact" data-i18n="nav.cta">Talk to us</button>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" data-i18n-aria="aria.toggleMenu" aria-expanded="false" aria-controls="mobile-nav">
           <span></span>
           <span></span>
         </button>
@@ -55,33 +60,100 @@
     <!-- 1. Full-Bleed Hero -->
     <section class="hero">
       <div class="hero-media">
-        <img src="images/hero-geothermal.jpg" alt="Minimalist closed-loop geothermal power station at twilight on a volcanic basalt ridge" width="1600" height="900">
+        <img src="images/hero-geothermal.jpg" alt="Minimalist closed-loop geothermal power station at twilight on a volcanic basalt ridge" data-i18n-alt="alt.hero" width="1600" height="900">
         <div class="hero-scrim" aria-hidden="true"></div>
       </div>
 
       <div class="container hero-content">
         <div class="hero-stack">
           <span class="accent-rule" aria-hidden="true"></span>
-          <h1 data-i18n="hero.title">Closed-Loop Baseload Power From the Earth's Crust</h1>
-          <p class="hero-subtitle" data-i18n="hero.subtitle">24/7 carbon-free electricity and industrial heat via sealed subsurface loops. Zero fracking, zero fuel risk, independent of weather.</p>
-          <button type="button" class="btn-solid btn-hero" data-open-modal="contact" data-i18n="nav.cta">Talk to us</button>
+          <h1 data-i18n="hero.title">Clean, Reliable, Affordable Power Everywhere.</h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">100% clean power with zero direct operational emissions, 24/7 firm reliability, and competitive cost—via Gyrotron basalt drilling and sealed closed-loop geothermal wells. Zero fuel, zero fracking, independent of weather.</p>
+          <div class="hero-actions-row">
+            <button type="button" class="btn-solid btn-hero" data-open-modal="contact" data-i18n="nav.cta">Talk to us</button>
+            <a href="#geothermal-panorama" class="btn-outline-hero">
+              <span data-i18n="hero.secondaryCta">See how it works</span>
+              <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-metrics" aria-label="Key system metrics" data-i18n-aria="aria.heroMetrics">
+          <div class="hero-metric">
+            <strong class="hero-metric-val is-ltr" data-i18n="hero.m1.val">100%</strong>
+            <span class="hero-metric-lbl" data-i18n="hero.m1.label">Clean · Zero operational emissions</span>
+          </div>
+          <div class="hero-metric">
+            <strong class="hero-metric-val is-ltr" data-i18n="hero.m2.val">24/7</strong>
+            <span class="hero-metric-lbl" data-i18n="hero.m2.label">Firm &amp; reliable · 92% availability</span>
+          </div>
+          <div class="hero-metric">
+            <strong class="hero-metric-val is-ltr" data-i18n="hero.m3.val">$55–$80</strong>
+            <span class="hero-metric-lbl" data-i18n="hero.m3.label">Competitive cost per MWh</span>
+          </div>
         </div>
       </div>
-
-      <button type="button" class="hero-inspect-btn" id="hero-inspect-btn" data-i18n="hero.inspect">👁 Inspect Clean Image</button>
     </section>
 
-    <!-- 1b. Interactive Panoramic 2.5D Geothermal Lifecycle -->
-    <section class="editorial-section bordered-top" id="geothermal-panorama">
+    <!-- 2. Why Now: Energy Independence Everywhere -->
+    <section class="editorial-section reveal" id="why-now">
+      <div class="container">
+        <div class="editorial-grid">
+          <div class="editorial-left">
+            <span class="accent-rule" aria-hidden="true"></span>
+            <h2 data-i18n="why.title">Energy Independence Everywhere: Lower Cost, Higher Reliability, 100% Clean.</h2>
+          </div>
+          <div class="editorial-right">
+            <p data-i18n="why.p1">Closed-loop geothermal beats fossil fuels on their own turf: lower cost, stronger 24/7 reliability, and 100% clean power with zero direct operational emissions. No gas pipelines, no supply-chain dependency, and no geopolitical risk.</p>
+            <p data-i18n="why.p2">While solar and wind depend on weather and costly storage, the upper 10 kilometers of the Earth's crust store over 50,000 times more energy than all known oil and gas reserves combined. Deep Energy turns the heat beneath our feet into complete energy independence—anywhere.</p>
+          </div>
+        </div>
+
+        <div class="trilemma-grid">
+          <article class="trilemma-card">
+            <span class="trilemma-kicker" data-i18n="why.c1.kicker">Fossil Fuels</span>
+            <h3 data-i18n="why.c1.title">Natural Gas, Oil &amp; Coal</h3>
+            <ul class="trilemma-list">
+              <li class="is-fail" data-i18n="why.c1.b1">High CO2 &amp; air pollutants · fails ESG</li>
+              <li class="is-fail" data-i18n="why.c1.b2">Supply-chain, import &amp; geopolitical risk</li>
+              <li class="is-fail" data-i18n="why.c1.b3">Volatile fuel &amp; carbon pricing</li>
+            </ul>
+          </article>
+
+          <article class="trilemma-card">
+            <span class="trilemma-kicker" data-i18n="why.c2.kicker">Weather-Dependent Renewables</span>
+            <h3 data-i18n="why.c2.title">Solar PV &amp; Wind</h3>
+            <ul class="trilemma-list">
+              <li class="is-pass" data-i18n="why.c2.b1">Clean during sun or wind</li>
+              <li class="is-fail" data-i18n="why.c2.b2">Weather-dependent · 25–38% CF</li>
+              <li class="is-fail" data-i18n="why.c2.b3">Costly for 24/7 due to massive storage</li>
+            </ul>
+          </article>
+
+          <article class="trilemma-card is-featured">
+            <span class="trilemma-kicker" data-i18n="why.c3.kicker">Deep Energy · Energy Independence</span>
+            <h3 data-i18n="why.c3.title">24/7 Geothermal Everywhere</h3>
+            <ul class="trilemma-list">
+              <li class="is-pass" data-i18n="why.c3.b1">100% clean · zero direct emissions &amp; fracking</li>
+              <li class="is-pass" data-i18n="why.c3.b2">More reliable than fossils · 92% 24/7 availability</li>
+              <li class="is-pass" data-i18n="why.c3.b3">Competitive $55–$80/MWh · zero supply-chain risk</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Panoramic 2.5D Geothermal Lifecycle -->
+    <section class="editorial-section bordered-top reveal" id="geothermal-panorama">
       <div class="container">
         <span class="accent-rule" aria-hidden="true"></span>
         <h2 class="section-heading" data-i18n="pano.title">Panoramic 2.5D Geothermal Lifecycle</h2>
-        <p class="section-lead" data-i18n="pano.lead">Pan, zoom, and adjust 2.5D parallax depth or daylight lighting to explore the complete closed-loop geothermal lifecycle from Gyrotron basalt drilling to 24/7 clean power.</p>
+        <p class="section-lead" data-i18n="pano.lead">Glide smoothly from left to right across one continuous animated geothermal world—from Gyrotron basalt drilling on the left to 24/7 clean power delivery on the right.</p>
 
         <div class="pano-shell">
-          <div class="pano-stages" id="pano-stages" role="tablist"></div>
+          <div class="pano-stages" id="pano-stages" role="tablist" aria-label="Panoramic lifecycle stages" data-i18n-aria="aria.panoStages"></div>
 
-          <div class="pano-progress-track" aria-hidden="true">
+          <div class="pano-progress-track" dir="ltr" aria-hidden="true">
             <div class="pano-progress-fill" id="pano-progress-fill" style="width: 20%;"></div>
           </div>
 
@@ -89,29 +161,31 @@
             <div class="pano-zoom-stage" id="pano-zoom-stage">
               <div class="pano-world-track" id="pano-world-track"></div>
             </div>
+            <div class="pano-drill-hud is-hidden" id="pano-drill-hud" aria-live="polite">
+              <span class="drill-hud-dot" id="pano-drill-dot"></span>
+              <span class="drill-hud-text" id="pano-drill-text"></span>
+            </div>
             <div class="pano-world-minimap" id="pano-world-minimap" aria-hidden="true"></div>
           </div>
 
+          <div class="pano-mobile-legend" id="pano-mobile-legend" aria-label="Stage callouts" data-i18n-aria="aria.panoLegend"></div>
+
           <div class="pano-controls">
-            <button type="button" class="sim3d-btn is-active" id="pano-play-btn" data-i18n="pano.play">▶ Guided Tour</button>
+            <button type="button" class="pano-btn" id="pano-play-btn" aria-pressed="false">
+              <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span class="btn-label" data-i18n="pano.play">Guided Tour</span>
+            </button>
 
             <label class="pano-slider-group" for="pano-pan">
               <span><span data-i18n="pano.pan">World Pan (L → R)</span>: <strong id="pano-pan-val">0%</strong></span>
-              <input type="range" id="pano-pan" min="0" max="100" step="0.5" value="0">
+              <input type="range" id="pano-pan" dir="ltr" min="0" max="100" step="0.5" value="0">
             </label>
 
-            <label class="pano-slider-group" for="pano-zoom">
-              <span><span data-i18n="pano.zoom">Zoom</span>: <strong id="pano-zoom-val">1.00x</strong></span>
-              <input type="range" id="pano-zoom" min="1.0" max="1.45" step="0.05" value="1.0">
-            </label>
-
-            <label class="pano-slider-group" for="pano-bright">
-              <span><span data-i18n="pano.depth">Brightness</span>: <strong id="pano-bright-val">112%</strong></span>
-              <input type="range" id="pano-bright" min="0.9" max="1.45" step="0.02" value="1.12">
-            </label>
-
-            <button type="button" class="sim3d-btn" id="pano-labels-btn" data-i18n="pano.hideLabels">Hide Labels</button>
-            <button type="button" class="sim3d-btn" id="pano-next-btn" data-i18n="pano.next">Next Stage →</button>
+            <button type="button" class="pano-btn" id="pano-labels-btn" aria-pressed="true" data-i18n="pano.hideLabels">Hide Labels</button>
+            <button type="button" class="pano-btn" id="pano-next-btn">
+              <span class="btn-label" data-i18n="pano.next">Next Stage</span>
+              <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
           </div>
 
           <div class="pano-info-bar">
@@ -125,45 +199,31 @@
       </div>
     </section>
 
-    <!-- 2. Why Now (Asymmetric 2-Column Editorial Split) -->
-    <section class="editorial-section" id="why-now">
-      <div class="container editorial-grid">
-        <div class="editorial-left">
-          <span class="accent-rule" aria-hidden="true"></span>
-          <h2 data-i18n="why.title">Global Power Demand Is Scaling. Firm Clean Energy Is Not.</h2>
-        </div>
-        <div class="editorial-right">
-          <p data-i18n="why.p1">AI data centers, electrified manufacturing, and modern grids require uninterrupted baseload power every hour of the year. Solar and wind have lowered daytime generation costs, yet their intermittency still leaves grids reliant on fossil peakers or costly multi-day storage.</p>
-          <p data-i18n="why.p2">The upper ten kilometers of the Earth's crust store over 50,000 times more thermal energy than all known oil and gas reserves combined. By sealing the heat-exchange loop underground, Deep Energy turns that heat into scalable firm power anywhere.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- 3. Closed-Loop Dark Hardware Feature Band -->
     <section class="feature-band" id="technology">
       <div class="feature-media">
-        <img src="images/subsurface-drilling.jpg" alt="Precision steel geothermal wellhead and concentric closed-loop casing assembly" width="1600" height="900" loading="lazy">
+        <img src="images/subsurface-drilling.jpg" alt="Precision steel geothermal wellhead and concentric closed-loop casing assembly" data-i18n-alt="alt.techBand" width="1600" height="900" loading="lazy">
         <div class="feature-scrim" aria-hidden="true"></div>
       </div>
 
       <div class="container feature-content">
         <div class="feature-stack">
           <span class="accent-rule" aria-hidden="true"></span>
-          <h2 data-i18n="techband.title">A sealed subterranean radiator. Zero fracking.</h2>
-          <p data-i18n="techband.p">Deep Energy circulates clean working fluid through a closed multilateral wellbore three to five kilometers underground. No water injection into rock, no induced seismicity, and no dependence on volcanic hotspots.</p>
-          <a href="technology.html" class="link-cta" data-i18n="techband.cta">&gt; Explore closed-loop architecture</a>
+          <h2 data-i18n="techband.title">Gyrotron millimeter-wave drilling. Sealed closed-loop power.</h2>
+          <p data-i18n="techband.p">Instead of grinding mechanical bits against dense basalt, Deep Energy fires a focused millimeter-wave beam from a surface Gyrotron down a corrugated waveguide—vaporizing basalt cleanly and vitrifying the wall for a permanent closed-loop well.</p>
+          <a href="technology.html" class="link-cta" data-i18n="techband.cta">→ Inspect Gyrotron &amp; drilling anatomy</a>
         </div>
       </div>
     </section>
 
     <!-- 4. Interactive 4-Stage Closed-Loop Process -->
-    <section class="editorial-section" id="how-it-works">
+    <section class="editorial-section reveal" id="how-it-works">
       <div class="container">
         <span class="accent-rule" aria-hidden="true"></span>
-        <h2 class="section-heading" data-i18n="steps.title">How Closed-Loop Geothermal Works</h2>
-        <p class="section-lead" data-i18n="steps.lead">Four disciplined engineering stages turn conductive deep-earth heat into continuous 24/7 electricity.</p>
+        <h2 class="section-heading" data-i18n="steps.title">How Gyrotron Basalt Drilling &amp; Closed-Loop Power Work</h2>
+        <p class="section-lead" data-i18n="steps.lead">Step through all four hardware stages—from the surface Gyrotron beam generator to basalt vaporization and 24/7 closed-loop extraction.</p>
 
-        <div class="process-tabs" id="process-tabs" role="tablist"></div>
+        <div class="process-tabs" id="process-tabs" role="tablist" aria-label="Closed-loop process stages" data-i18n-aria="aria.processTabs"></div>
 
         <div class="process-detail">
           <div class="process-visual-frame">
@@ -172,67 +232,14 @@
           <div class="process-copy-col">
             <p id="process-summary"></p>
             <div class="process-metrics" id="process-metrics"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4b. Interactive 3D Subsurface & Gyrotron Drilling Simulator -->
-    <section class="editorial-section bordered-top" id="simulator-3d">
-      <div class="container">
-        <span class="accent-rule" aria-hidden="true"></span>
-        <h2 class="section-heading" data-i18n="sim3d.title">Interactive 3D Subsurface &amp; Gyrotron Simulator</h2>
-        <p class="section-lead" data-i18n="sim3d.lead">Drag to orbit in 3D, switch between Gyrotron millimeter-wave basalt drilling and Closed-Loop AGS power production, and adjust target depth or beam power live.</p>
-
-        <div class="sim3d-shell">
-          <div class="sim3d-toolbar">
-            <div class="sim3d-mode-group" role="tablist">
-              <button type="button" class="sim3d-btn is-active" data-sim-mode="drilling" data-i18n="sim3d.mode.drilling">Gyrotron Basalt Drilling</button>
-              <button type="button" class="sim3d-btn" data-sim-mode="production" data-i18n="sim3d.mode.production">Closed-Loop 24/7 Production</button>
-            </div>
-            <div class="sim3d-cam-group">
-              <button type="button" class="sim3d-btn" data-sim-cam="iso" data-i18n="sim3d.cam.iso">Isometric 3D</button>
-              <button type="button" class="sim3d-btn" data-sim-cam="side" data-i18n="sim3d.cam.side">Cutaway Side</button>
-              <button type="button" class="sim3d-btn" data-sim-cam="top" data-i18n="sim3d.cam.top">Top-Down</button>
-              <button type="button" class="sim3d-btn is-active" data-sim-cam="orbit" data-i18n="sim3d.cam.orbit">Auto-Orbit</button>
-            </div>
-          </div>
-
-          <div class="sim3d-grid">
-            <div class="sim3d-viewport">
-              <canvas id="sim3d-canvas" class="sim3d-canvas" aria-label="Interactive 3D geothermal drilling and closed-loop wellbore simulation"></canvas>
-              <span class="sim3d-hint" data-i18n="sim3d.hint">Drag to rotate 3D · Scroll to zoom</span>
-            </div>
-
-            <div class="sim3d-panel">
-              <div class="sim3d-sliders">
-                <label class="range-group" for="sim3d-depth">
-                  <span class="range-label"><span data-i18n="sim3d.depth">Wellbore depth</span>: <strong id="sim3d-depth-val">4.0 km</strong></span>
-                  <input type="range" id="sim3d-depth" min="1.0" max="6.0" step="0.5" value="4.0">
-                </label>
-
-                <label class="range-group" for="sim3d-beam" id="sim3d-beam-row">
-                  <span class="range-label"><span data-i18n="sim3d.beam">Gyrotron beam power</span>: <strong id="sim3d-beam-val">1.2 MW</strong></span>
-                  <input type="range" id="sim3d-beam" min="0.5" max="2.0" step="0.1" value="1.2">
-                </label>
-              </div>
-
-              <div class="sim3d-telemetry">
-                <div class="sim3d-stat"><span id="sim3d-stat1-lbl">Ambient rock temp</span><strong id="sim3d-stat1-val">228 °C</strong></div>
-                <div class="sim3d-stat is-accent"><span id="sim3d-stat2-lbl">Basalt face temp</span><strong id="sim3d-stat2-val">1906 °C</strong></div>
-                <div class="sim3d-stat"><span id="sim3d-stat3-lbl">Target ROP</span><strong id="sim3d-stat3-val">5.0 m/hr</strong></div>
-                <div class="sim3d-stat"><span id="sim3d-stat4-lbl">Beam frequency</span><strong id="sim3d-stat4-val">170 GHz CW</strong></div>
-              </div>
-
-              <p class="sim3d-note" id="sim3d-note"></p>
-            </div>
+            <a href="technology.html#gyrotron-3d" class="link-cta" style="margin-top: 18px;" data-en="→ Technical brief: 170 GHz Gyrotron 3D physics" data-he="← מפרט טכני: הדמיית פיזיקת הג׳יירוטרון בתלת-ממד">→ Technical brief: 170 GHz Gyrotron 3D physics</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 5. Inline Subsurface Thermal Depth Explorer + Animated SVG Cross-Section -->
-    <section class="editorial-section bordered-top" id="subsurface-explorer">
+    <section class="editorial-section bordered-top reveal" id="subsurface-explorer">
       <div class="container">
         <span class="accent-rule" aria-hidden="true"></span>
         <h2 class="section-heading" data-i18n="explorer.title">Subsurface Thermal Depth Explorer</h2>
@@ -240,39 +247,117 @@
 
         <div class="explorer-layout">
           <div class="geology-canvas">
-            <svg class="geology-svg" viewBox="0 0 400 320" fill="none" aria-label="Closed-loop subsurface cross-section diagram">
+            <svg class="geology-svg" id="subsurface-svg" dir="ltr" viewBox="0 0 400 320" fill="none" aria-label="Closed-loop subsurface cross-section diagram" data-i18n-aria="aria.subsurfaceSvg">
               <defs>
                 <linearGradient id="crustHeat" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#222327"/>
                   <stop offset="50%" stop-color="#2B2120"/>
-                  <stop offset="100%" stop-color="#4A2416"/>
+                  <stop id="crustHeatBottom" offset="100%" stop-color="#4A2416"/>
                 </linearGradient>
-                <linearGradient id="loopFlow" x1="0" y1="0" x2="1" y2="0">
+                <linearGradient id="loopFlow" x1="145" y1="0" x2="255" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#5B95F5"/>
+                  <stop offset="42%" stop-color="#8A8AC4"/>
+                  <stop offset="68%" stop-color="#E86A33"/>
+                  <stop offset="100%" stop-color="#FF944D"/>
+                </linearGradient>
+                <linearGradient id="loopPulseGrad" x1="145" y1="0" x2="255" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#B8D8FF"/>
+                  <stop offset="50%" stop-color="#FFB27D"/>
+                  <stop offset="100%" stop-color="#FFE0B2"/>
+                </linearGradient>
+                <linearGradient id="surfaceReturnGrad" x1="145" y1="0" x2="255" y2="0" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#6F9CEB"/>
-                  <stop offset="50%" stop-color="#E86A33"/>
                   <stop offset="100%" stop-color="#FF8E53"/>
                 </linearGradient>
+                <radialGradient id="thermalHaloGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FF7A33" stop-opacity="0.72"/>
+                  <stop offset="55%" stop-color="#E86A33" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#E86A33" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feGaussianBlur stdDeviation="2.2" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
               </defs>
-              <!-- Strata -->
+
+              <!-- Subsurface Strata -->
               <rect x="0" y="36" width="400" height="284" fill="url(#crustHeat)"/>
               <line x1="0" y1="36" x2="400" y2="36" stroke="#8C8C90" stroke-width="1.2"/>
               <line x1="0" y1="110" x2="400" y2="110" stroke="rgba(245,245,245,0.12)" stroke-dasharray="4 4"/>
               <line x1="0" y1="190" x2="400" y2="190" stroke="rgba(245,245,245,0.12)" stroke-dasharray="4 4"/>
               <line x1="0" y1="265" x2="400" y2="265" stroke="rgba(232,106,51,0.28)" stroke-dasharray="4 4"/>
 
-              <!-- Surface ORC Binary Unit -->
-              <rect x="130" y="14" width="140" height="22" fill="#1B1B1E" stroke="#F5F5F5" stroke-width="1.2"/>
-              <text id="svg-plant-label" x="200" y="29" text-anchor="middle" fill="#F5F5F5" font-size="10" font-weight="600">BINARY ORC PLANT</text>
+              <!-- Dynamic Bottom-Hole Thermal Glow Halo -->
+              <ellipse id="svg-thermal-halo" class="svg-thermal-halo" cx="200" cy="173" rx="76" ry="26" fill="url(#thermalHaloGrad)"/>
+
+              <!-- Conductive Heat-Flux Waves Entering Horizontal Leg -->
+              <g id="svg-heat-flux" class="svg-heat-flux" transform="translate(0, 173)">
+                <!-- Upward conductive heat waves from deep basalt -->
+                <g class="heat-flux-up flux-d1">
+                  <path d="M 168 15 Q 165.5 11.5 168 8.5 Q 170.5 6 168 4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" fill="none"/>
+                  <path d="M 165.5 6.5 L 168 3.5 L 170.5 6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </g>
+                <g class="heat-flux-up flux-d2">
+                  <path d="M 200 16 Q 197.5 12 200 9 Q 202.5 6.5 200 4" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" fill="none"/>
+                  <path d="M 197.5 6.5 L 200 3.5 L 202.5 6.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </g>
+                <g class="heat-flux-up flux-d3">
+                  <path d="M 232 15 Q 229.5 11.5 232 8.5 Q 234.5 6 232 4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" fill="none"/>
+                  <path d="M 229.5 6.5 L 232 3.5 L 234.5 6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </g>
+                <!-- Lateral conductive heat-flux arrows flanking horizontal leg -->
+                <g class="heat-flux-in-left flux-d2">
+                  <path d="M 131 -2 Q 134 -4.5 137 -2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" fill="none"/>
+                  <path d="M 135 -4.2 L 138.2 -2 L 135 0.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </g>
+                <g class="heat-flux-in-right flux-d3">
+                  <path d="M 269 -2 Q 266 -4.5 263 -2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" fill="none"/>
+                  <path d="M 265 -4.2 L 261.8 -2 L 265 0.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </g>
+              </g>
+
+              <!-- Surface ORC Binary Unit + Closed Surface Condenser Loop -->
+              <rect x="120" y="8" width="160" height="28" rx="2" fill="#1B1B1E" stroke="#A0A0A6" stroke-width="1.2"/>
+              <!-- Surface heat-exchanger/condenser return conduit closing the loop -->
+              <path id="svg-surface-return-base" d="M 255 36 L 255 32 L 145 32 L 145 36" stroke="url(#surfaceReturnGrad)" stroke-width="2.2" stroke-opacity="0.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path id="svg-surface-return-flow" class="svg-surface-return-flow" pathLength="100" d="M 255 36 L 255 32 L 145 32 L 145 36" stroke="url(#surfaceReturnGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+              <!-- Live Operational Status Indicator (Micro-Turbine for >=110°C / Thermal Pulse for <110°C) -->
+              <g id="svg-orc-status" class="orc-status-group is-power" transform="translate(134, 21)">
+                <circle r="7" fill="#131314" stroke="rgba(245,245,245,0.28)" stroke-width="1"/>
+                <g id="svg-orc-turbine" class="orc-turbine-rotor">
+                  <path d="M 0 -4.8 L 1.4 -1.2 L 4.8 0 L 1.4 1.2 L 0 4.8 L -1.4 1.2 L -4.8 0 L -1.4 -1.2 Z" fill="#FF8E53"/>
+                  <circle r="1.4" fill="#F5F5F5"/>
+                </g>
+                <circle id="svg-orc-heat-pulse" class="orc-heat-pulse" r="4.2" fill="none" stroke="#6F9CEB" stroke-width="1.4"/>
+              </g>
+              <circle id="svg-orc-led" class="orc-status-led" cx="268" cy="21" r="2.6" fill="#4ADE80"/>
+
+              <text id="svg-plant-label" x="203" y="24.5" text-anchor="middle" fill="#F5F5F5" font-size="9.5" font-weight="600" letter-spacing="0.03em">BINARY ORC PLANT</text>
 
               <!-- Depth labels -->
-              <text x="12" y="54" fill="#A0A0A6" font-size="10">0 km · Surface</text>
-              <text x="12" y="126" fill="#A0A0A6" font-size="10">2 km · Sedimentary</text>
-              <text x="12" y="206" fill="#C4B4AD" font-size="10">4 km · Hot Crystalline Rock</text>
-              <text x="12" y="282" fill="#E89A78" font-size="10">6 km · Deep Thermal Zone</text>
+              <text id="svg-depth-0" x="12" y="54" text-anchor="start" fill="#A0A0A6" font-size="10">0 km · Surface</text>
+              <text id="svg-depth-2" x="12" y="126" text-anchor="start" fill="#A0A0A6" font-size="10">2 km · Sedimentary</text>
+              <text id="svg-depth-4" x="12" y="206" text-anchor="start" fill="#C4B4AD" font-size="10">4 km · Hot Basalt</text>
+              <text id="svg-depth-6" x="12" y="282" text-anchor="start" fill="#E89A78" font-size="10">6 km · Deep Zone</text>
 
-              <!-- Animated Closed-Loop U-Tube Wellbore -->
-              <path id="svg-well-loop" d="M 145 36 L 145 175 Q 145 190 162 190 L 238 190 Q 255 190 255 175 L 255 36" stroke="url(#loopFlow)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-              <text id="svg-depth-label" x="200" y="208" text-anchor="middle" fill="#F5F5F5" font-size="11" font-weight="600">3.5 km · 195 °C</text>
+              <!-- Sealed Wellbore Outer Casing + Primary Closed-Loop U-Tube + Animated Working Fluid -->
+              <path id="svg-well-casing" d="M 145 36 L 145 157 Q 145 173 162 173 L 238 173 Q 255 173 255 157 L 255 36" stroke="#111215" stroke-width="8.5" stroke-linecap="round" fill="none" stroke-opacity="0.78"/>
+              <path id="svg-well-loop" d="M 145 36 L 145 157 Q 145 173 162 173 L 238 173 Q 255 173 255 157 L 255 36" stroke="url(#loopFlow)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <path id="svg-well-flow" class="svg-well-flow-anim" pathLength="100" d="M 145 36 L 145 157 Q 145 173 162 173 L 238 173 Q 255 173 255 157 L 255 36" stroke="url(#loopPulseGrad)" stroke-width="2.4" stroke-linecap="round" fill="none" filter="url(#softGlow)"/>
+
+              <!-- Directional Flow Chevrons (Cool Injection ↓ Left / Hot Production ↑ Right) -->
+              <path id="svg-arrow-down" d="M 141.5 96 L 145 101.5 L 148.5 96" stroke="#B8D8FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path id="svg-arrow-up" d="M 251.5 101.5 L 255 96 L 258.5 101.5" stroke="#FFE0B2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+              <!-- Bottom-Hole Depth & Temp Readout Pill -->
+              <g id="svg-depth-badge" transform="translate(200, 200)">
+                <rect x="-56" y="-10" width="112" height="17" rx="8.5" fill="rgba(19,19,20,0.82)" stroke="rgba(245,245,245,0.16)" stroke-width="0.9"/>
+                <text id="svg-depth-label" x="0" y="2" text-anchor="middle" direction="ltr" fill="#F5F5F5" font-size="10.5" font-weight="600">3.5 km · 195 °C</text>
+              </g>
             </svg>
           </div>
 
@@ -284,7 +369,7 @@
               </label>
 
               <fieldset class="segmented-control">
-                <legend class="sr-only">Basin thermal gradient</legend>
+                <legend class="sr-only" data-i18n="explorer.grad.legend">Basin thermal gradient</legend>
                 <label>
                   <input type="radio" name="gradient" value="30">
                   <span data-i18n="explorer.grad.30">Standard (30 °C/km)</span>
@@ -303,7 +388,7 @@
             <div class="explorer-readout">
               <div class="readout-item">
                 <span class="readout-label" data-i18n="explorer.out.temp">Bottom-hole temperature</span>
-                <strong class="readout-value" id="out-temp">195 °C</strong>
+                <strong class="readout-value is-ltr" id="out-temp">195 °C</strong>
               </div>
               <div class="readout-item">
                 <span class="readout-label" data-i18n="explorer.out.cycle">Conversion cycle</span>
@@ -311,11 +396,11 @@
               </div>
               <div class="readout-item">
                 <span class="readout-label" data-i18n="explorer.out.mw">Closed-loop output</span>
-                <strong class="readout-value" id="out-mw">5.5 MWe</strong>
+                <strong class="readout-value is-ltr" id="out-mw">5.5 MWe</strong>
               </div>
               <div class="readout-item">
                 <span class="readout-label" data-i18n="explorer.out.gwh">Annual firm output</span>
-                <strong class="readout-value" id="out-gwh">44.3 GWh/yr</strong>
+                <strong class="readout-value is-ltr" id="out-gwh">44.3 GWh/yr</strong>
               </div>
             </div>
 
@@ -326,18 +411,18 @@
     </section>
 
     <!-- 6. Full Energy Cost & Performance Comparison (Geothermal vs Fossil & Clean) -->
-    <section class="editorial-section bordered-top" id="energy-comparison">
+    <section class="editorial-section bordered-top reveal" id="energy-comparison">
       <div class="container">
         <span class="accent-rule" aria-hidden="true"></span>
         <h2 class="section-heading" data-i18n="comp.title">Power Cost &amp; Performance: Geothermal vs. Fossil &amp; Clean Sources</h2>
         <p class="section-lead" data-i18n="comp.lead">Compare Closed-Loop Geothermal against natural gas, oil, coal, solar PV, battery-firmed solar, wind, and nuclear across cost, reliability, land footprint, and lifecycle emissions.</p>
 
-        <div class="comparison-tabs" id="comp-tabs" role="tablist">
-          <button type="button" class="comp-tab is-active" data-metric="firm" data-i18n="comp.tab.firm">Firm 24/7 cost ($/MWh)</button>
-          <button type="button" class="comp-tab" data-metric="lcoe" data-i18n="comp.tab.lcoe">Generation cost ($/MWh)</button>
-          <button type="button" class="comp-tab" data-metric="cf" data-i18n="comp.tab.cf">Capacity factor (%)</button>
-          <button type="button" class="comp-tab" data-metric="emissions" data-i18n="comp.tab.emissions">CO2 emissions (g/kWh)</button>
-          <button type="button" class="comp-tab" data-metric="land" data-i18n="comp.tab.land">Land per 100 MW (km²)</button>
+        <div class="comparison-tabs" id="comp-tabs" role="tablist" aria-label="Energy comparison metrics" data-i18n-aria="aria.compTabs">
+          <button type="button" class="comp-tab is-active" role="tab" aria-selected="true" data-metric="firm" data-i18n="comp.tab.firm">Firm 24/7 cost ($/MWh)</button>
+          <button type="button" class="comp-tab" role="tab" aria-selected="false" data-metric="lcoe" data-i18n="comp.tab.lcoe">Generation cost ($/MWh)</button>
+          <button type="button" class="comp-tab" role="tab" aria-selected="false" data-metric="cf" data-i18n="comp.tab.cf">Capacity factor (%)</button>
+          <button type="button" class="comp-tab" role="tab" aria-selected="false" data-metric="emissions" data-i18n="comp.tab.emissions">CO2 emissions (g/kWh)</button>
+          <button type="button" class="comp-tab" role="tab" aria-selected="false" data-metric="land" data-i18n="comp.tab.land">Land per 100 MW (km²)</button>
         </div>
 
         <div class="comp-legend">
@@ -346,22 +431,22 @@
           <span><i class="legend-dot dot-fossil"></i><span data-i18n="comp.legend.fossil">Fossil fuels</span></span>
         </div>
 
-        <div class="comp-chart" id="comp-chart"></div>
+        <div class="comp-chart" id="comp-chart" role="list" aria-live="polite"></div>
         <p class="comp-source" data-i18n="comp.source">Benchmarks synthesized from Lazard LCOE+, NREL Annual Technology Baseline, and IPCC median lifecycle emission factors.</p>
       </div>
     </section>
 
     <!-- 7. Visual Breathing-Room Interlude -->
-    <section class="interlude-band" aria-label="Geothermal facility on dark basalt plateau">
-      <img src="images/crust-interlude.jpg" alt="Aerial twilight view of a low-profile zero-emission geothermal station on a dark basalt plateau" width="1600" height="900" loading="lazy">
+    <section class="interlude-band" aria-label="Geothermal facility on dark basalt plateau" data-i18n-aria="aria.interlude">
+      <img src="images/crust-interlude.jpg" alt="Aerial twilight view of a low-profile geothermal station on a dark basalt plateau" data-i18n-alt="alt.interlude" width="1600" height="900" loading="lazy">
     </section>
 
     <!-- 8. Applications Strip -->
-    <section class="editorial-section" id="applications">
+    <section class="editorial-section reveal" id="applications">
       <div class="container">
         <span class="accent-rule" aria-hidden="true"></span>
         <h2 class="section-heading" data-i18n="apps.title">Where 24/7 Firm Geothermal Wins</h2>
-        <a href="applications.html" class="link-cta" data-i18n="apps.cta">&gt; View all applications</a>
+        <a href="applications.html" class="link-cta" data-i18n="apps.cta">→ View all applications</a>
 
         <div class="apps-grid">
           <div class="app-item">
@@ -381,7 +466,7 @@
     </section>
 
     <!-- 9. Subsurface Physics (Blueprint Grid) -->
-    <section class="editorial-section bordered-top" id="subsurface">
+    <section class="editorial-section bordered-top reveal" id="subsurface">
       <div class="blueprint-grid-bg" aria-hidden="true"></div>
       <div class="container editorial-grid">
         <div class="editorial-left">
@@ -390,54 +475,13 @@
         </div>
         <div class="editorial-right">
           <p data-i18n="physics.p1">Beneath every city and industrial corridor lies a continuous thermal engine driven by primordial planetary heat and natural radiogenic decay. Continental rock temperatures climb 25 to 30 °C per kilometer on average, and 50 to 80 °C per kilometer in high-heat-flow basins.</p>
-          <p data-i18n="physics.p2">At three to five kilometers depth, rock reaches 150 to 250 °C. Circulating working fluid through a sealed closed loop and Binary Organic Rankine Cycle (ORC) turbine converts that heat into silent electricity for 30+ years with lifecycle emissions near 22 g CO2eq/kWh.</p>
-        </div>
-      </div>
-
-      <!-- 2.5D Interactive Earth Crust Parallax Diorama -->
-      <div class="container" style="position: relative; z-index: 1; margin-top: 56px;">
-        <span class="accent-rule" aria-hidden="true"></span>
-        <h2 class="section-heading" data-i18n="diorama.title">2.5D Earth Crust &amp; Thermal Strata</h2>
-        <p class="section-lead" data-i18n="diorama.lead">Move your cursor across the geological cutaway to inspect the 2.5D depth planes, and select any stratum to see how Deep Energy drills and seals each zone.</p>
-
-        <div class="diorama-wrap">
-          <div class="diorama-stage">
-            <div class="diorama-viewport">
-              <div class="diorama-card-25d" id="diorama-card-25d">
-                <img src="images/crust-layers-cutaway.jpg" alt="2.5D isometric geological cutaway of Earth crust thermal strata and closed-loop geothermal wellbore" width="1440" height="810" loading="lazy">
-                <div class="diorama-depth-layer" id="diorama-pins"></div>
-              </div>
-            </div>
-            <div class="diorama-controls">
-              <label class="diorama-ctrl" for="diorama-tilt">
-                <span><span data-en="2.5D Angle" data-he="זווית 2.5D">2.5D Angle</span>: <strong id="diorama-tilt-val">0°</strong></span>
-                <input type="range" id="diorama-tilt" min="-16" max="16" step="1" value="0">
-              </label>
-              <label class="diorama-ctrl" for="diorama-zoom">
-                <span><span data-en="Zoom" data-he="זום">Zoom</span>: <strong id="diorama-zoom-val">1.00x</strong></span>
-                <input type="range" id="diorama-zoom" min="1.0" max="1.35" step="0.05" value="1.0">
-              </label>
-              <label class="diorama-ctrl" for="diorama-bright">
-                <span><span data-en="Brightness" data-he="בהירות איור">Brightness</span>: <strong id="diorama-bright-val">118%</strong></span>
-                <input type="range" id="diorama-bright" min="0.9" max="1.6" step="0.04" value="1.18">
-              </label>
-            </div>
-          </div>
-
-          <div class="diorama-panel">
-            <div class="diorama-strata-list" id="diorama-strata-list"></div>
-            <div class="diorama-detail">
-              <h3 id="diorama-title"></h3>
-              <span class="anatomy-spec" id="diorama-spec"></span>
-              <p id="diorama-desc"></p>
-            </div>
-          </div>
+          <p data-i18n="physics.p2">At 3 to 6 kilometers depth (and up to 8 km in superhot formations), rock reaches 150 to 300+ °C. Circulating working fluid through a sealed closed loop and Binary Organic Rankine Cycle (ORC) turbine converts that heat into silent electricity for 30+ years with lifecycle emissions near 22 g CO2eq/kWh.</p>
         </div>
       </div>
     </section>
 
     <!-- 10. Engineering FAQ Accordion -->
-    <section class="editorial-section bordered-top" id="faq">
+    <section class="editorial-section bordered-top reveal" id="faq">
       <div class="container">
         <span class="accent-rule" aria-hidden="true"></span>
         <h2 class="section-heading" data-i18n="faq.title">Engineering Questions, Answered</h2>
@@ -446,12 +490,12 @@
     </section>
 
     <!-- 11. Geothermal Insights (1 + 3 Asymmetric Grid) -->
-    <section class="insights-section" id="insights">
+    <section class="insights-section reveal" id="insights">
       <div class="container">
         <div class="insights-header">
           <span class="accent-rule" aria-hidden="true"></span>
           <h2 data-i18n="insights.title">Geothermal Insights</h2>
-          <a href="insights.html" class="link-cta" data-i18n="insights.cta">&gt; Explore full library</a>
+          <a href="insights.html" class="link-cta" data-i18n="insights.cta">→ Explore full library</a>
         </div>
 
         <div class="insights-grid">
@@ -465,7 +509,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="index.html" aria-label="Deep Energy home">
+        <a href="index.html" aria-label="Deep Energy home" data-i18n-aria="aria.brandHome">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.4"/>
             <circle cx="12" cy="14" r="5.5" stroke="currentColor" stroke-width="1.4"/>
@@ -483,7 +527,7 @@
       <div class="footer-col">
         <a href="about.html" data-i18n="nav.about">About</a>
         <a href="insights.html" data-i18n="nav.insights">Insights</a>
-        <a href="index.html#energy-comparison" data-en="LCOE Comparison" data-he="השוואת עלויות LCOE">LCOE Comparison</a>
+        <a href="index.html#energy-comparison" data-i18n="footer.lcoe">LCOE Comparison</a>
       </div>
 
       <div class="footer-col">
@@ -492,7 +536,7 @@
       </div>
 
       <div class="footer-col footer-connect">
-        <a href="mailto:hello@deepenergy.geo">hello@deepenergy.geo</a>
+        <a href="#contact" data-open-modal="contact" data-open-contact data-i18n="footer.contact">Direct engineering inquiry</a>
         <button type="button" class="btn-solid btn-footer" data-open-modal="contact" data-i18n="nav.cta">Talk to us</button>
       </div>
     </div>
@@ -506,7 +550,9 @@
           <span class="accent-rule" aria-hidden="true"></span>
           <h2 id="article-modal-title">Article</h2>
         </div>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close article">✕</button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close article" data-i18n-aria="aria.closeArticle">
+          <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
       <div class="article-meta" id="article-modal-meta"></div>
       <div class="article-body" id="article-modal-body"></div>
@@ -521,25 +567,28 @@
           <span class="accent-rule" aria-hidden="true"></span>
           <h2 id="contact-modal-title" data-i18n="contact.title">Start a conversation</h2>
         </div>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close contact dialog">✕</button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close contact dialog" data-i18n-aria="aria.closeContact">
+          <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
       <p class="modal-desc" data-i18n="contact.desc">Partner with Deep Energy on 24/7 geothermal power purchase agreements, industrial process heat, or subsurface site evaluation.</p>
-      <form id="contact-form" class="contact-form" novalidate>
-        <label class="field">
+      <form id="contact-form" class="contact-form" name="contact" method="POST" data-netlify="true" novalidate>
+        <input type="hidden" name="form-name" value="contact">
+        <label class="field" for="contact-name">
           <span data-i18n="contact.name">Full name</span>
-          <input type="text" name="name" required autocomplete="name">
+          <input type="text" id="contact-name" name="name" required autocomplete="name">
         </label>
-        <label class="field">
+        <label class="field" for="contact-email">
           <span data-i18n="contact.email">Work email</span>
-          <input type="email" name="email" required autocomplete="email">
+          <input type="email" id="contact-email" name="email" required autocomplete="email">
         </label>
-        <label class="field">
+        <label class="field" for="contact-org">
           <span data-i18n="contact.org">Organization</span>
-          <input type="text" name="org" autocomplete="organization">
+          <input type="text" id="contact-org" name="org" autocomplete="organization">
         </label>
-        <label class="field">
+        <label class="field" for="contact-message">
           <span data-i18n="contact.scope">Project scope</span>
-          <textarea name="message" rows="3" required></textarea>
+          <textarea id="contact-message" name="message" rows="3" required></textarea>
         </label>
         <div class="form-footer">
           <button type="submit" class="btn-solid" data-i18n="contact.submit">Send inquiry</button>
@@ -550,7 +599,6 @@
   </div>
 
   <script src="data.js" defer></script>
-  <script src="sim3d.js" defer></script>
   <script src="pano-world-fx.js" defer></script>
   <script src="app.js" defer></script>
 </body>

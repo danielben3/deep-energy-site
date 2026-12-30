@@ -4,15 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Technology | Deep Energy Closed-Loop Geothermal</title>
+  <meta name="description" content="Explore Deep Energy's 170 GHz Gyrotron millimeter-wave basalt drilling, sealed closed-loop subsurface heat exchangers, and Binary ORC power plants.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="gyrotron-3d.css">
 </head>
-<body>
+<body data-page="technology">
+  <a href="#top" class="skip-link" data-i18n="nav.skip">Skip to main content</a>
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand" aria-label="Deep Energy home">
+      <a href="index.html" class="brand" aria-label="Deep Energy home" data-i18n-aria="aria.brandHome">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
           <circle cx="12" cy="14" r="5.5" stroke="currentColor" stroke-width="1.5"/>
@@ -20,7 +25,7 @@
         </svg>
         <span class="brand-name">DEEP ENERGY</span>
       </a>
-      <nav class="main-nav" aria-label="Primary navigation">
+      <nav class="main-nav" aria-label="Primary navigation" data-i18n-aria="aria.primaryNav">
         <a href="index.html" data-i18n="nav.home">Home</a>
         <a href="technology.html" class="is-active" data-i18n="nav.technology">Technology</a>
         <a href="applications.html" data-i18n="nav.applications">Applications</a>
@@ -28,10 +33,10 @@
         <a href="insights.html" data-i18n="nav.insights">Insights</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="icon-toggle" data-toggle-lang>עב</button>
-        <button type="button" class="icon-toggle" data-toggle-theme>☀</button>
+        <button type="button" class="icon-toggle" data-toggle-lang aria-label="Switch language">עב</button>
+        <button type="button" class="icon-toggle" data-toggle-theme aria-label="Switch color theme"><svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
         <button type="button" class="btn-solid btn-header" data-open-modal="contact" data-i18n="nav.cta">Talk to us</button>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" data-i18n-aria="aria.toggleMenu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
       </div>
     </div>
     <div class="mobile-nav" id="mobile-nav" hidden>
@@ -44,25 +49,25 @@
     </div>
   </header>
 
-  <main>
+  <main id="top">
     <section class="page-hero">
       <div class="container">
         <span class="accent-rule" aria-hidden="true"></span>
         <h1 data-en="Gyrotron Basalt Drilling &amp; Closed-Loop Architecture" data-he="קידוח ג׳יירוטרון בבזלת וארכיטקטורת לולאה סגורה">Gyrotron Basalt Drilling &amp; Closed-Loop Architecture</h1>
-        <p data-en="Deep Energy replaces fragile mechanical drill bits with a surface megawatt Gyrotron that disintegrates dense basalt via millimeter-wave energy—creating a vitrified, sealed closed-loop geothermal well with zero fracking." data-he="Deep Energy מחליפה מקדחים מכניים נשחקים בג׳יירוטרון מגה-וואט על פני הקרקע שמפרק ומאדה סלע בזלת צפוף בגלים מילימטריים — ויוצר באר גיאותרמית מזוגגת בלולאה סגורה ללא סדיקה הידראולית.">Deep Energy replaces fragile mechanical drill bits with a surface megawatt Gyrotron that disintegrates dense basalt via millimeter-wave energy—creating a vitrified, sealed closed-loop geothermal well with zero fracking.</p>
+        <p data-en="Deep Energy replaces fragile mechanical drill bits with a surface megawatt Gyrotron that disintegrates dense basalt via millimeter-wave energy—creating a vitrified, sealed closed-loop geothermal well with zero fracking." data-he="&#x2066;Deep Energy&#x2069; מחליפה מקדחים מכניים נשחקים בג׳יירוטרון מגה-וואט על פני הקרקע שמפרק ומאדה סלע בזלת צפוף בגלים מילימטריים — ויוצר באר גיאותרמית מזוגגת בלולאה סגורה ללא סדיקה הידראולית.">Deep Energy replaces fragile mechanical drill bits with a surface megawatt Gyrotron that disintegrates dense basalt via millimeter-wave energy—creating a vitrified, sealed closed-loop geothermal well with zero fracking.</p>
       </div>
     </section>
 
     <!-- Dedicated Interactive Gyrotron Cutaway Anatomy -->
-    <section class="editorial-section" id="gyrotron-anatomy">
+    <section class="editorial-section reveal" id="gyrotron-anatomy">
       <div class="container">
         <span class="accent-rule" aria-hidden="true"></span>
         <h2 class="section-heading" data-en="Inside the Gyrotron: How We Break Deep Basalt" data-he="בתוך הג׳יירוטרון: כך אנו מפרקים בזלת עמוקה">Inside the Gyrotron: How We Break Deep Basalt</h2>
-        <p class="section-lead" data-en="Select any numbered subsystem on the engineering cutaway to inspect how the surface Gyrotron generates a focused 1 MW+ millimeter-wave beam." data-he="בחרו כל תת-מערכת ממוספרת בחתך ההנדסי כדי לראות כיצד הג׳יירוטרון מייצר אלומת גלים מילימטריים בהספק של מעל 1 מגה-וואט.">Select any numbered subsystem on the engineering cutaway to inspect how the surface Gyrotron generates a focused 1 MW+ millimeter-wave beam.</p>
+        <p class="section-lead" data-en="Select any numbered subsystem on the engineering cutaway to inspect how the surface Gyrotron generates a focused 1.0–1.2 MW millimeter-wave beam (1.2 MW nominal at 170 GHz)." data-he="בחרו כל תת-מערכת ממוספרת בחתך ההנדסי כדי לראות כיצד הג׳יירוטרון מייצר אלומת גלים מילימטריים בהספק &#x2066;1.0–1.2 MW&#x2069; (&#x2066;1.2 MW&#x2069; נומינלי ב-&#x2066;170 GHz&#x2069;).">Select any numbered subsystem on the engineering cutaway to inspect how the surface Gyrotron generates a focused 1.0–1.2 MW millimeter-wave beam (1.2 MW nominal at 170 GHz).</p>
 
         <div class="anatomy-stage">
           <div class="anatomy-figure">
-            <img src="images/gyrotron-cutaway.jpg" alt="Technical isometric cutaway of Deep Energy high-power Gyrotron millimeter-wave source" width="1440" height="810">
+            <img src="images/gyrotron-cutaway.jpg" alt="Technical isometric cutaway of Deep Energy high-power Gyrotron millimeter-wave source" data-i18n-alt="alt.gyrotronCutaway" width="1440" height="810" loading="lazy">
             <div id="anatomy-pins"></div>
           </div>
           <div class="anatomy-bar">
@@ -77,54 +82,118 @@
       </div>
     </section>
 
-    <!-- Interactive 3D Subsurface & Gyrotron Drilling Simulator -->
-    <section class="editorial-section bordered-top" id="simulator-3d">
+    <!-- Technical Deep-Dive: 170 GHz Gyrotron 3D Resonance & Phase-Bunching Simulator -->
+    <section class="editorial-section bordered-top reveal" id="gyrotron-3d">
       <div class="container">
         <span class="accent-rule" aria-hidden="true"></span>
-        <h2 class="section-heading" data-i18n="sim3d.title">Interactive 3D Subsurface &amp; Gyrotron Simulator</h2>
-        <p class="section-lead" data-i18n="sim3d.lead">Drag to orbit in 3D, switch between Gyrotron millimeter-wave basalt drilling and Closed-Loop AGS power production, and adjust target depth or beam power live.</p>
+        <span class="g3d-kicker" data-g3d-i18n="kicker">Technical Deep-Dive · Drilling Physics</span>
+        <h2 class="section-heading" data-g3d-i18n="title">170 GHz Gyrotron: Resonance &amp; Phase Bunching</h2>
+        <p class="section-lead" data-g3d-i18n="lead">Watch randomly phased electrons lock into cyclotron resonance, collapse into a coherent rotating bunch, and radiate a continuous 1.2 MW millimeter-wave beam.</p>
 
-        <div class="sim3d-shell">
-          <div class="sim3d-toolbar">
-            <div class="sim3d-mode-group" role="tablist">
-              <button type="button" class="sim3d-btn is-active" data-sim-mode="drilling" data-i18n="sim3d.mode.drilling">Gyrotron Basalt Drilling</button>
-              <button type="button" class="sim3d-btn" data-sim-mode="production" data-i18n="sim3d.mode.production">Closed-Loop 24/7 Production</button>
+        <div class="g3d-shell">
+          <div class="g3d-toolbar">
+            <div class="g3d-cam-group" role="tablist" aria-label="Gyrotron physics stage" data-i18n-aria="aria.g3dStage">
+              <button type="button" class="g3d-btn is-active" role="tab" aria-selected="true" data-g3d-stage="cinema" data-g3d-i18n="stage.cinema">Guided Story</button>
+              <button type="button" class="g3d-btn" role="tab" aria-selected="false" data-g3d-stage="random" data-g3d-i18n="stage.random">Random Motion</button>
+              <button type="button" class="g3d-btn" role="tab" aria-selected="false" data-g3d-stage="bunching" data-g3d-i18n="stage.bunching">Resonance &amp; Bunching</button>
+              <button type="button" class="g3d-btn" role="tab" aria-selected="false" data-g3d-stage="beam" data-g3d-i18n="stage.beam">170 GHz Beam</button>
             </div>
-            <div class="sim3d-cam-group">
-              <button type="button" class="sim3d-btn" data-sim-cam="iso" data-i18n="sim3d.cam.iso">Isometric 3D</button>
-              <button type="button" class="sim3d-btn" data-sim-cam="side" data-i18n="sim3d.cam.side">Cutaway Side</button>
-              <button type="button" class="sim3d-btn" data-sim-cam="top" data-i18n="sim3d.cam.top">Top-Down</button>
-              <button type="button" class="sim3d-btn is-active" data-sim-cam="orbit" data-i18n="sim3d.cam.orbit">Auto-Orbit</button>
+            <div class="g3d-quick-group">
+              <button type="button" class="g3d-btn is-active" id="g3d-btn-play" aria-pressed="true">
+                <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                <span class="btn-label">Pause</span>
+              </button>
+              <button type="button" class="g3d-btn" id="g3d-btn-slowmo" aria-pressed="false" data-g3d-i18n="quick.slowmo">Slow-Mo</button>
             </div>
           </div>
 
-          <div class="sim3d-grid">
-            <div class="sim3d-viewport">
-              <canvas id="sim3d-canvas" class="sim3d-canvas" aria-label="Interactive 3D geothermal drilling and closed-loop wellbore simulation"></canvas>
-              <span class="sim3d-hint" data-i18n="sim3d.hint">Drag to rotate 3D · Scroll to zoom</span>
+          <div class="g3d-grid">
+            <div class="g3d-viewport">
+              <div id="g3d-canvas-host" aria-label="Interactive 3D 170 GHz Gyrotron Physics Simulation" data-i18n-aria="aria.g3dCanvas"></div>
+
+              <div class="g3d-hud-phase" id="g3d-hud-phase" aria-live="polite" data-phase="random">
+                <span class="g3d-hud-dot is-random" id="g3d-hud-dot" aria-hidden="true"></span>
+                <span class="g3d-hud-text" id="g3d-hud-text">Stage 1 · Random Uncorrelated Electron Motion</span>
+              </div>
+
+              <span class="g3d-hint" id="g3d-hint" data-g3d-i18n="hint">Drag to rotate · Ctrl+scroll to zoom</span>
             </div>
 
-            <div class="sim3d-panel">
-              <div class="sim3d-sliders">
-                <label class="range-group" for="sim3d-depth">
-                  <span class="range-label"><span data-i18n="sim3d.depth">Wellbore depth</span>: <strong id="sim3d-depth-val">4.0 km</strong></span>
-                  <input type="range" id="sim3d-depth" min="1.0" max="6.0" step="0.5" value="4.0">
-                </label>
-
-                <label class="range-group" for="sim3d-beam" id="sim3d-beam-row">
-                  <span class="range-label"><span data-i18n="sim3d.beam">Gyrotron beam power</span>: <strong id="sim3d-beam-val">1.2 MW</strong></span>
-                  <input type="range" id="sim3d-beam" min="0.5" max="2.0" step="0.1" value="1.2">
-                </label>
+            <div class="g3d-panel">
+              <div class="g3d-status-card">
+                <div class="g3d-status-row">
+                  <span class="g3d-status-label" data-g3d-i18n="stat.state">Resonance State</span>
+                  <span class="g3d-coherence-status is-random" id="g3d-coherence-status">Random Phase</span>
+                </div>
+                <div class="g3d-coherence-track" aria-hidden="true">
+                  <div class="g3d-coherence-fill is-random" id="g3d-coherence-fill" style="width: 8%;"></div>
+                </div>
+                <div class="g3d-hero-metrics">
+                  <div class="g3d-stat is-accent">
+                    <span data-g3d-i18n="stat.power">RF Output</span>
+                    <strong class="is-ltr" id="g3d-val-power">0.00 MW</strong>
+                  </div>
+                  <div class="g3d-stat">
+                    <span data-g3d-i18n="stat.freq">Frequency</span>
+                    <strong class="is-ltr" id="g3d-val-freq">170.0 GHz</strong>
+                  </div>
+                </div>
               </div>
 
-              <div class="sim3d-telemetry">
-                <div class="sim3d-stat"><span id="sim3d-stat1-lbl">Ambient rock temp</span><strong id="sim3d-stat1-val">228 °C</strong></div>
-                <div class="sim3d-stat is-accent"><span id="sim3d-stat2-lbl">Basalt face temp</span><strong id="sim3d-stat2-val">1906 °C</strong></div>
-                <div class="sim3d-stat"><span id="sim3d-stat3-lbl">Target ROP</span><strong id="sim3d-stat3-val">5.0 m/hr</strong></div>
-                <div class="sim3d-stat"><span id="sim3d-stat4-lbl">Beam frequency</span><strong id="sim3d-stat4-val">170 GHz CW</strong></div>
+              <div class="g3d-sliders">
+                <div class="g3d-slider-block">
+                  <label class="g3d-slider-head" for="g3d-b0">
+                    <span data-g3d-i18n="slider.b0">Magnetic Field</span>
+                    <strong class="is-ltr" id="g3d-b0-val">6.72 T</strong>
+                  </label>
+                  <div class="g3d-range-wrap">
+                    <input type="range" id="g3d-b0" min="6.00" max="7.44" step="0.02" value="6.72">
+                    <span class="g3d-res-tick" aria-hidden="true"></span>
+                  </div>
+                  <div class="g3d-slider-sub">
+                    <span data-g3d-i18n="slider.b0Hint">Drag off peak to break resonance &amp; disperse bunching</span>
+                    <button type="button" class="g3d-snap-btn" id="g3d-btn-snap" data-g3d-i18n="slider.snap" hidden>Lock Resonance</button>
+                  </div>
+                </div>
+
+                <div class="g3d-slider-block">
+                  <label class="g3d-slider-head" for="g3d-cutaway">
+                    <span data-g3d-i18n="slider.cutaway">Housing Cutaway</span>
+                    <strong class="is-ltr" id="g3d-cutaway-val">100%</strong>
+                  </label>
+                  <input type="range" id="g3d-cutaway" min="0" max="100" step="1" value="100">
+                </div>
               </div>
 
-              <p class="sim3d-note" id="sim3d-note"></p>
+              <p class="g3d-note" id="g3d-note">Electrons leave the emitter spiraling at random orbital phases around the full circle. Opposite fields cancel out, producing zero RF energy.</p>
+            </div>
+          </div>
+
+          <div class="g3d-lab-strip" id="g3d-lab-strip">
+            <div class="g3d-lab-card g3d-lab-bunching">
+              <div class="g3d-lab-head">
+                <span class="g3d-lab-title" data-g3d-i18n="scope.bunchTitle">Cross-Section: Random Motion to Phase Bunching</span>
+                <span class="g3d-lab-sub is-random" id="g3d-scope-state">Uniform scatter — fields cancel out</span>
+              </div>
+              <canvas id="g3d-bunch-canvas" width="640" height="148" dir="ltr" aria-label="Live cross-section animation from random electron orbits to cyclotron resonance and coherent phase bunching" data-i18n-aria="aria.g3dBunch"></canvas>
+              <div class="g3d-lab-captions" dir="ltr">
+                <span data-g3d-i18n="scope.s1">Random Orbits</span>
+                <span data-g3d-i18n="scope.s2">Resonance Lock</span>
+                <span data-g3d-i18n="scope.s3">Bunching &amp; Energy</span>
+              </div>
+            </div>
+
+            <div class="g3d-lab-card g3d-lab-resonance">
+              <div class="g3d-lab-head">
+                <span class="g3d-lab-title" data-g3d-i18n="scope.resTitle">Cyclotron Resonance Curve</span>
+                <span class="g3d-lab-pill is-ltr" id="g3d-res-pill">6.72 T</span>
+              </div>
+              <canvas id="g3d-res-canvas" width="420" height="148" dir="ltr" aria-label="Live cyclotron resonance peak curve showing output power versus magnetic field" data-i18n-aria="aria.g3dRes"></canvas>
+              <div class="g3d-lab-captions g3d-lab-captions-res" dir="ltr">
+                <span data-g3d-i18n="scope.rLow">Off Resonance</span>
+                <span data-g3d-i18n="scope.rPeak">Resonance Peak</span>
+                <span data-g3d-i18n="scope.rHigh">Off Resonance</span>
+              </div>
             </div>
           </div>
         </div>
@@ -132,13 +201,13 @@
     </section>
 
     <!-- 4-Stage Visual Drilling Walkthrough -->
-    <section class="editorial-section bordered-top" id="drilling-stages">
+    <section class="editorial-section bordered-top reveal" id="drilling-stages">
       <div class="container">
         <span class="accent-rule" aria-hidden="true"></span>
         <h2 class="section-heading" data-i18n="steps.title">How Gyrotron Basalt Drilling &amp; Closed-Loop Power Work</h2>
         <p class="section-lead" data-i18n="steps.lead">Step through all four hardware stages—from the surface Gyrotron beam generator to basalt vaporization and 24/7 closed-loop extraction.</p>
 
-        <div class="process-tabs" id="process-tabs" role="tablist"></div>
+        <div class="process-tabs" id="process-tabs" role="tablist" aria-label="Closed-loop process stages" data-i18n-aria="aria.processTabs"></div>
 
         <div class="process-detail">
           <div class="process-visual-frame">
@@ -153,15 +222,15 @@
     </section>
 
     <!-- Dedicated Interactive Binary ORC Surface Plant Cutaway -->
-    <section class="editorial-section bordered-top" id="orc-anatomy">
+    <section class="editorial-section bordered-top reveal" id="orc-anatomy">
       <div class="container">
         <span class="accent-rule" aria-hidden="true"></span>
         <h2 class="section-heading" data-i18n="orc.title">Inside the Binary ORC Surface Plant</h2>
-        <p class="section-lead" data-i18n="orc.lead">Select any numbered subsystem to trace how sealed subsurface heat becomes zero-emission, zero-water-loss electricity 24/7.</p>
+        <p class="section-lead" data-i18n="orc.lead">Select any numbered subsystem to trace how sealed subsurface heat becomes electricity 24/7 with zero direct operational emissions and zero water loss.</p>
 
         <div class="anatomy-stage">
           <div class="anatomy-figure">
-            <img src="images/orc-plant-cutaway.jpg" alt="Technical isometric cutaway of Deep Energy closed-loop Binary ORC geothermal power plant" width="1440" height="810" loading="lazy">
+            <img src="images/orc-plant-cutaway.jpg" alt="Technical isometric cutaway of Deep Energy closed-loop Binary ORC geothermal power plant" data-i18n-alt="alt.orcCutaway" width="1440" height="810" loading="lazy">
             <div id="orc-pins"></div>
           </div>
           <div class="anatomy-bar">
@@ -176,15 +245,15 @@
       </div>
     </section>
 
-    <section class="editorial-section">
+    <section class="editorial-section reveal" id="closed-loop-comparison">
       <div class="container editorial-grid">
         <div class="editorial-left">
           <span class="accent-rule" aria-hidden="true"></span>
           <h2 data-en="Why Closed-Loop Over Legacy Geothermal" data-he="למה לולאה סגורה על פני גיאותרמיה מסורתית">Why Closed-Loop Over Legacy Geothermal</h2>
         </div>
         <div class="editorial-right">
-          <p data-en="Conventional hydrothermal plants require natural steam reservoirs found in less than 2 percent of the Earth's land area. Enhanced Geothermal Systems (EGS) expand reach by fracturing dry rock, but still face induced seismicity and fluid loss management." data-he="תחנות הידרותרמיות מסורתיות דורשות מאגרי קיטור טבעיים הקיימים בפחות מ-2% משטח היבשה. מערכות EGS מרחיבות את הטווח באמצעות סדיקת סלע יבש, אך עדיין נדרשות לניהול סיסמיות מושרית ואובדן נוזלים.">Conventional hydrothermal plants require natural steam reservoirs found in less than 2 percent of the Earth's land area. Enhanced Geothermal Systems (EGS) expand reach by fracturing dry rock, but still face induced seismicity and fluid loss management.</p>
-          <p data-en="Deep Energy's Closed-Loop System seals the entire heat-transfer loop inside cemented and precision-cased multilateral boreholes. Working fluid circulates solely by thermal conduction and thermosiphon buoyancy, delivering predictable thermal output for 30+ years." data-he="המערכת של Deep Energy אוטמת את כל לולאת מעבר החום בתוך בארות רב-זרועיות מדופנות. נוזל העבודה זורם באמצעות הולכת חום ואפקט תרמוסיפון טבעי בלבד, ומספק תפוקה תרמית יציבה וצפויה ל-30+ שנה.">Deep Energy's Closed-Loop System seals the entire heat-transfer loop inside cemented and precision-cased multilateral boreholes. Working fluid circulates solely by thermal conduction and thermosiphon buoyancy, delivering predictable thermal output for 30+ years.</p>
+          <p data-en="Conventional hydrothermal plants require natural steam reservoirs found in less than 2 percent of the Earth's land area. Enhanced Geothermal Systems (EGS) expand reach by fracturing dry rock, but still face induced seismicity and fluid loss management." data-he="תחנות הידרותרמיות מסורתיות דורשות מאגרי קיטור טבעיים הקיימים בפחות מ-&#x2066;2%&#x2069; משטח היבשה. מערכות &#x2066;EGS&#x2069; מרחיבות את הטווח באמצעות סדיקת סלע יבש, אך עדיין נדרשות לניהול סיסמיות מושרית ואובדן נוזלים.">Conventional hydrothermal plants require natural steam reservoirs found in less than 2 percent of the Earth's land area. Enhanced Geothermal Systems (EGS) expand reach by fracturing dry rock, but still face induced seismicity and fluid loss management.</p>
+          <p data-en="Deep Energy's Closed-Loop System seals the entire heat-transfer loop inside cemented and precision-cased multilateral boreholes. Working fluid circulates solely by thermal conduction and thermosiphon buoyancy, delivering predictable thermal output for 30+ years." data-he="המערכת של &#x2066;Deep Energy&#x2069; אוטמת את כל לולאת מעבר החום בתוך בארות רב-זרועיות מדופנות. נוזל העבודה זורם באמצעות הולכת חום ואפקט תרמוסיפון טבעי בלבד, ומספק תפוקה תרמית יציבה וצפויה ל-&#x2066;30+&#x2069; שנה.">Deep Energy's Closed-Loop System seals the entire heat-transfer loop inside cemented and precision-cased multilateral boreholes. Working fluid circulates solely by thermal conduction and thermosiphon buoyancy, delivering predictable thermal output for 30+ years.</p>
         </div>
       </div>
 
@@ -201,17 +270,17 @@
           </thead>
           <tbody>
             <tr class="is-highlight">
-              <td data-en="Closed-Loop (Deep Energy)" data-he="לולאה סגורה (Deep Energy)">Closed-Loop (Deep Energy)</td>
+              <td data-en="Closed-Loop (Deep Energy)" data-he="לולאה סגורה &#x2066;(Deep Energy)&#x2069;">Closed-Loop (Deep Energy)</td>
               <td data-en="None (Zero)" data-he="אין (אפס)">None (Zero)</td>
               <td data-en="Negligible" data-he="זניחה">Negligible</td>
-              <td data-en="Closed cycle (0%)" data-he="מעגל סגור (0%)">Closed cycle (0%)</td>
+              <td data-en="Closed cycle (0%)" data-he="מעגל סגור &#x2066;(0%)&#x2069;">Closed cycle (0%)</td>
               <td data-en="Broad continental basins" data-he="אגנים יבשתיים רחבים">Broad continental basins</td>
             </tr>
             <tr>
-              <td data-en="Enhanced Geothermal (EGS)" data-he="גיאותרמית משופרת (EGS)">Enhanced Geothermal (EGS)</td>
+              <td data-en="Enhanced Geothermal (EGS)" data-he="גיאותרמית משופרת &#x2066;(EGS)&#x2069;">Enhanced Geothermal (EGS)</td>
               <td data-en="Required" data-he="נדרשת">Required</td>
               <td data-en="Requires active mitigation" data-he="דורשת ניטור וריסון">Requires active mitigation</td>
-              <td data-en="5–15% makeup water" data-he="5–15% השלמת מים">5–15% makeup water</td>
+              <td data-en="5–15% makeup water" data-he="&#x2066;5–15%&#x2069; השלמת מים">5–15% makeup water</td>
               <td data-en="Hot crystalline formations" data-he="תצורות גבישיות חמות">Hot crystalline formations</td>
             </tr>
             <tr>
@@ -219,55 +288,85 @@
               <td data-en="None" data-he="אין">None</td>
               <td data-en="Low–Moderate" data-he="נמוכה–בינונית">Low–Moderate</td>
               <td data-en="High evaporative loss" data-he="אידוי משמעותי">High evaporative loss</td>
-              <td data-en="Volcanic rifts only (<2%)" data-he="אזורים געשיים בלבד (<2%)">Volcanic rifts only (&lt;2%)</td>
+              <td data-en="Volcanic rifts only (&lt;2%)" data-he="אזורים געשיים בלבד &#x2066;(&lt;2%)&#x2069;">Volcanic rifts only (&lt;2%)</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="editorial-section bordered-top">
+    <section class="editorial-section bordered-top reveal" id="energy-comparison">
       <div class="container">
         <span class="accent-rule" aria-hidden="true"></span>
         <h2 class="section-heading" data-i18n="comp.title">Power Cost &amp; Performance: Geothermal vs. Fossil &amp; Clean Sources</h2>
         <p class="section-lead" data-i18n="comp.lead">Compare Closed-Loop Geothermal against natural gas, oil, coal, solar PV, battery-firmed solar, wind, and nuclear across cost, reliability, land footprint, and lifecycle emissions.</p>
-        <div class="comparison-tabs" id="comp-tabs" role="tablist">
-          <button type="button" class="comp-tab is-active" data-metric="firm" data-i18n="comp.tab.firm">Firm 24/7 cost ($/MWh)</button>
-          <button type="button" class="comp-tab" data-metric="lcoe" data-i18n="comp.tab.lcoe">Generation cost ($/MWh)</button>
-          <button type="button" class="comp-tab" data-metric="cf" data-i18n="comp.tab.cf">Capacity factor (%)</button>
-          <button type="button" class="comp-tab" data-metric="emissions" data-i18n="comp.tab.emissions">CO2 emissions (g/kWh)</button>
-          <button type="button" class="comp-tab" data-metric="land" data-i18n="comp.tab.land">Land per 100 MW (km²)</button>
+        <div class="comparison-tabs" id="comp-tabs" role="tablist" aria-label="Energy comparison metrics" data-i18n-aria="aria.compTabs">
+          <button type="button" class="comp-tab is-active" role="tab" aria-selected="true" data-metric="firm" data-i18n="comp.tab.firm">Firm 24/7 cost ($/MWh)</button>
+          <button type="button" class="comp-tab" role="tab" aria-selected="false" data-metric="lcoe" data-i18n="comp.tab.lcoe">Generation cost ($/MWh)</button>
+          <button type="button" class="comp-tab" role="tab" aria-selected="false" data-metric="cf" data-i18n="comp.tab.cf">Capacity factor (%)</button>
+          <button type="button" class="comp-tab" role="tab" aria-selected="false" data-metric="emissions" data-i18n="comp.tab.emissions">CO2 emissions (g/kWh)</button>
+          <button type="button" class="comp-tab" role="tab" aria-selected="false" data-metric="land" data-i18n="comp.tab.land">Land per 100 MW (km²)</button>
+        </div>
+        <div class="comp-legend">
+          <span><i class="legend-dot dot-geo"></i><span data-i18n="comp.legend.geo">Closed-Loop Geothermal</span></span>
+          <span><i class="legend-dot dot-clean"></i><span data-i18n="comp.legend.clean">Other clean sources</span></span>
+          <span><i class="legend-dot dot-fossil"></i><span data-i18n="comp.legend.fossil">Fossil fuels</span></span>
         </div>
         <div class="comp-chart" id="comp-chart"></div>
+        <p class="comp-source" data-i18n="comp.source">Benchmarks synthesized from Lazard LCOE+, NREL Annual Technology Baseline, and IPCC median lifecycle emission factors.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div class="footer-brand"><a href="index.html" aria-label="Deep Energy home"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="14" r="5.5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="15.5" r="2" fill="#E86A33"/></svg></a></div>
+      <div class="footer-brand"><a href="index.html" aria-label="Deep Energy home" data-i18n-aria="aria.brandHome"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="14" r="5.5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="15.5" r="2" fill="#E86A33"/></svg></a></div>
       <div class="footer-col"><a href="index.html" data-i18n="nav.home">Home</a><a href="technology.html" data-i18n="nav.technology">Technology</a><a href="applications.html" data-i18n="nav.applications">Applications</a></div>
-      <div class="footer-col"><a href="about.html" data-i18n="nav.about">About</a><a href="insights.html" data-i18n="nav.insights">Insights</a></div>
+      <div class="footer-col"><a href="about.html" data-i18n="nav.about">About</a><a href="insights.html" data-i18n="nav.insights">Insights</a><a href="index.html#energy-comparison" data-i18n="footer.lcoe">LCOE Comparison</a></div>
       <div class="footer-col"><span class="footer-muted" data-i18n="footer.tagline">Closed-loop firm geothermal power</span><span class="footer-muted" data-i18n="footer.rights">© 2026 Deep Energy</span></div>
-      <div class="footer-col footer-connect"><a href="mailto:hello@deepenergy.geo">hello@deepenergy.geo</a><button type="button" class="btn-solid btn-footer" data-open-modal="contact" data-i18n="nav.cta">Talk to us</button></div>
+      <div class="footer-col footer-connect"><a href="#contact" data-open-modal="contact" data-open-contact data-i18n="footer.contact">Direct engineering inquiry</a><button type="button" class="btn-solid btn-footer" data-open-modal="contact" data-i18n="nav.cta">Talk to us</button></div>
     </div>
   </footer>
 
   <div class="modal-backdrop" id="modal-contact" hidden role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
     <div class="modal-panel">
-      <div class="modal-head"><div><span class="accent-rule"></span><h2 id="contact-modal-title" data-i18n="contact.title">Start a conversation</h2></div><button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button></div>
-      <p class="modal-desc" data-i18n="contact.desc"></p>
-      <form id="contact-form" class="contact-form" novalidate>
-        <label class="field"><span data-i18n="contact.name">Full name</span><input type="text" name="name" required></label>
-        <label class="field"><span data-i18n="contact.email">Work email</span><input type="email" name="email" required></label>
-        <label class="field"><span data-i18n="contact.org">Organization</span><input type="text" name="org"></label>
-        <label class="field"><span data-i18n="contact.scope">Project scope</span><textarea name="message" rows="3" required></textarea></label>
-        <div class="form-footer"><button type="submit" class="btn-solid" data-i18n="contact.submit">Send inquiry</button><span class="form-status" id="form-status"></span></div>
+      <div class="modal-head">
+        <div>
+          <span class="accent-rule" aria-hidden="true"></span>
+          <h2 id="contact-modal-title" data-i18n="contact.title">Start a conversation</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close contact dialog" data-i18n-aria="aria.closeContact"><svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <p class="modal-desc" data-i18n="contact.desc">Partner with Deep Energy on 24/7 geothermal power purchase agreements, industrial process heat, or subsurface site evaluation.</p>
+      <form id="contact-form" class="contact-form" name="contact" method="POST" data-netlify="true" novalidate>
+        <input type="hidden" name="form-name" value="contact">
+        <div class="field">
+          <label for="contact-name"><span data-i18n="contact.name">Full name</span></label>
+          <input type="text" id="contact-name" name="name" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="contact-email"><span data-i18n="contact.email">Work email</span></label>
+          <input type="email" id="contact-email" name="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="contact-org"><span data-i18n="contact.org">Organization</span></label>
+          <input type="text" id="contact-org" name="org" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="contact-message"><span data-i18n="contact.scope">Project scope</span></label>
+          <textarea id="contact-message" name="message" rows="3" required></textarea>
+        </div>
+        <div class="form-footer">
+          <button type="submit" class="btn-solid" data-i18n="contact.submit">Send inquiry</button>
+          <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
+        </div>
       </form>
     </div>
   </div>
   <script src="data.js" defer></script>
-  <script src="sim3d.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="vendor/three.min.js" defer></script>
+  <script src="gyrotron-3d-engine.js" defer></script>
+  <script src="gyrotron-3d-ui.js" defer></script>
 </body>
 </html>

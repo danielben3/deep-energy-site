@@ -1,0 +1,703 @@
+/* ==========================================================================
+   Deep Energy — 170 GHz Gyrotron Technical Deep-Dive (Clean Minimalist Lab)
+   Scoped exclusively to .g3d-* & #g3d-canvas-host
+   Zero floating 3D labels, compact single-viewport height, crisp Dark/Light
+   and RTL/LTR support across Desktop (1440px) and Mobile (390px).
+   ========================================================================== */
+
+.g3d-kicker {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.g3d-shell {
+  margin-top: 28px;
+  border: 1px solid var(--hairline);
+  background-color: var(--bg-surface);
+  box-shadow: var(--surface-shadow);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Single-Row Minimal Toolbar */
+.g3d-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--hairline);
+  background-color: var(--bg-surface);
+}
+
+.g3d-cam-group,
+.g3d-quick-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.g3d-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--text-muted);
+  padding: 8px 14px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out);
+}
+
+.g3d-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--hairline-strong);
+  background-color: var(--bg-surface-hover);
+}
+
+.g3d-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.g3d-btn.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #131314;
+  font-weight: 600;
+}
+
+[data-theme="light"] .g3d-btn.is-active,
+html[data-theme="light"] .g3d-btn.is-active {
+  color: #FFFFFF;
+}
+
+/* Main 2-Column Viewport + Focused Resonance Console */
+.g3d-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(290px, 0.75fr);
+}
+
+.g3d-viewport {
+  position: relative;
+  height: 440px;
+  min-width: 0;
+  background-color: #0c0d10;
+  border-inline-end: 1px solid var(--hairline);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-theme="light"] .g3d-viewport,
+html[data-theme="light"] .g3d-viewport {
+  background-color: #f2f3f5;
+}
+
+#g3d-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#g3d-canvas-host:active {
+  cursor: grabbing;
+}
+
+#g3d-canvas-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Single Clean Stage Indicator Pill (Zero 3D Labels Cluttering the Hardware) */
+.g3d-hud-phase {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 14px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 28px);
+  padding: 6px 12px;
+  background-color: rgba(12, 13, 16, 0.78);
+  border: 1px solid rgba(245, 245, 245, 0.14);
+  color: #F5F5F5;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+[data-theme="light"] .g3d-hud-phase,
+html[data-theme="light"] .g3d-hud-phase {
+  background-color: rgba(255, 255, 255, 0.88);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0F172A;
+}
+
+html[dir="rtl"] .g3d-hud-phase {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.g3d-hud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--accent);
+}
+
+.g3d-hud-dot.is-random {
+  background-color: #38BDF8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+}
+
+.g3d-hud-dot.is-bunching {
+  background-color: #FBBF24;
+  box-shadow: 0 0 9px rgba(251, 191, 36, 0.85);
+}
+
+.g3d-hud-dot.is-beam {
+  background-color: var(--accent);
+  box-shadow: 0 0 10px rgba(232, 106, 51, 0.9);
+}
+
+.g3d-hint {
+  position: absolute;
+  bottom: 12px;
+  inset-inline-end: 14px;
+  z-index: 4;
+  padding: 4px 10px;
+  background-color: rgba(12, 13, 16, 0.68);
+  border: 1px solid rgba(245, 245, 245, 0.12);
+  color: #B4B4BC;
+  font-size: 11px;
+  line-height: 1.3;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+[data-theme="light"] .g3d-hint,
+html[data-theme="light"] .g3d-hint {
+  background-color: rgba(255, 255, 255, 0.86);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #475569;
+}
+
+html[dir="rtl"] .g3d-hint {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+/* Focused Resonance Control Sidebar */
+.g3d-panel {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  background-color: var(--bg-surface);
+}
+
+.g3d-status-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.g3d-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.g3d-status-label {
+  font-size: 12px;
+  color: var(--text-subtle);
+  font-weight: 500;
+}
+
+.g3d-coherence-status {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+
+.g3d-coherence-status.is-random {
+  color: #38BDF8;
+  border-color: rgba(56, 189, 248, 0.4);
+  background-color: rgba(56, 189, 248, 0.10);
+}
+
+.g3d-coherence-status.is-locked {
+  color: var(--accent);
+  border-color: rgba(232, 106, 51, 0.55);
+  background-color: rgba(232, 106, 51, 0.14);
+}
+
+.g3d-coherence-status.is-detuned {
+  color: #F59E0B;
+  border-color: rgba(245, 158, 11, 0.45);
+  background-color: rgba(245, 158, 11, 0.12);
+}
+
+[data-theme="light"] .g3d-coherence-status.is-random,
+html[data-theme="light"] .g3d-coherence-status.is-random {
+  color: #0369A1;
+  border-color: rgba(3, 105, 161, 0.42);
+  background-color: rgba(2, 132, 199, 0.09);
+}
+
+[data-theme="light"] .g3d-coherence-status.is-locked,
+html[data-theme="light"] .g3d-coherence-status.is-locked {
+  color: #B53D0E;
+  border-color: rgba(181, 61, 14, 0.48);
+  background-color: rgba(200, 75, 23, 0.10);
+}
+
+[data-theme="light"] .g3d-coherence-status.is-detuned,
+html[data-theme="light"] .g3d-coherence-status.is-detuned {
+  color: #9A4407;
+  border-color: rgba(154, 68, 7, 0.45);
+  background-color: rgba(217, 119, 6, 0.10);
+}
+
+.g3d-coherence-track {
+  width: 100%;
+  height: 5px;
+  background-color: var(--hairline);
+  overflow: hidden;
+  direction: ltr;
+}
+
+.g3d-coherence-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38BDF8 0%, #FBBF24 55%, #E86A33 100%);
+  transition: width 150ms linear;
+}
+
+.g3d-coherence-fill.is-random {
+  background: #38BDF8;
+}
+
+.g3d-coherence-fill.is-detuned {
+  background: #F59E0B;
+}
+
+[data-theme="light"] .g3d-coherence-fill.is-random,
+html[data-theme="light"] .g3d-coherence-fill.is-random {
+  background: #0284C7;
+}
+
+[data-theme="light"] .g3d-coherence-fill.is-detuned,
+html[data-theme="light"] .g3d-coherence-fill.is-detuned {
+  background: #D97706;
+}
+
+.g3d-hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.g3d-stat {
+  border: 1px solid var(--hairline);
+  padding: 11px 12px;
+  background-color: var(--bg-page);
+  min-width: 0;
+}
+
+[data-theme="light"] .g3d-stat,
+html[data-theme="light"] .g3d-stat {
+  background-color: var(--bg-surface-elevated);
+}
+
+.g3d-stat span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-subtle);
+  margin-bottom: 4px;
+}
+
+.g3d-stat strong {
+  display: inline-block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.g3d-stat.is-accent {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.g3d-stat.is-accent strong {
+  color: var(--accent);
+}
+
+.g3d-shell .is-ltr {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Clean Sliders — ZERO stray colons! */
+.g3d-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-top: 1px solid var(--hairline);
+  padding-top: 16px;
+}
+
+.g3d-slider-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.g3d-slider-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.g3d-slider-head strong {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.g3d-range-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.g3d-slider-block input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+  direction: ltr;
+  position: relative;
+  z-index: 2;
+}
+
+.g3d-res-tick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px;
+  height: 14px;
+  background-color: var(--accent);
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.g3d-slider-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+  font-size: 11.5px;
+  color: var(--text-subtle);
+}
+
+.g3d-snap-btn {
+  border: 1px solid var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.g3d-snap-btn:hover {
+  background-color: var(--accent);
+  color: #131314;
+}
+
+[data-theme="light"] .g3d-snap-btn:hover,
+html[data-theme="light"] .g3d-snap-btn:hover {
+  color: #FFFFFF;
+}
+
+.g3d-note {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   Dedicated Below-Viewport Dual Physics Lab Strip
+   Left: Spacious 3-Stage Azimuthal Phase-Bunching Cross-Section
+   Right: Live Interactive Cyclotron Resonance Peak Curve
+   ========================================================================== */
+.g3d-lab-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  border-top: 1px solid var(--hairline);
+  background-color: var(--bg-page);
+}
+
+[data-theme="light"] .g3d-lab-strip,
+html[data-theme="light"] .g3d-lab-strip {
+  background-color: var(--bg-surface-elevated);
+}
+
+.g3d-lab-card {
+  padding: 16px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.g3d-lab-bunching {
+  border-inline-end: 1px solid var(--hairline);
+}
+
+.g3d-lab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.g3d-lab-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.g3d-lab-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-subtle);
+}
+
+.g3d-lab-sub.is-random {
+  color: #38BDF8;
+}
+
+.g3d-lab-sub.is-locked {
+  color: var(--accent);
+}
+
+.g3d-lab-sub.is-detuned {
+  color: #F59E0B;
+}
+
+[data-theme="light"] .g3d-lab-sub.is-random,
+html[data-theme="light"] .g3d-lab-sub.is-random {
+  color: #0369A1;
+}
+
+[data-theme="light"] .g3d-lab-sub.is-locked,
+html[data-theme="light"] .g3d-lab-sub.is-locked {
+  color: #B53D0E;
+}
+
+[data-theme="light"] .g3d-lab-sub.is-detuned,
+html[data-theme="light"] .g3d-lab-sub.is-detuned {
+  color: #9A4407;
+}
+
+.g3d-lab-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background-color: rgba(56, 189, 248, 0.12);
+  color: #38BDF8;
+}
+
+.g3d-lab-pill.is-locked {
+  border-color: rgba(232, 106, 51, 0.55);
+  background-color: rgba(232, 106, 51, 0.16);
+  color: var(--accent);
+}
+
+.g3d-lab-pill.is-detuned {
+  border-color: rgba(245, 158, 11, 0.48);
+  background-color: rgba(245, 158, 11, 0.14);
+  color: #F59E0B;
+}
+
+[data-theme="light"] .g3d-lab-pill,
+html[data-theme="light"] .g3d-lab-pill {
+  color: #0369A1;
+  border-color: rgba(3, 105, 161, 0.42);
+  background-color: rgba(2, 132, 199, 0.09);
+}
+
+[data-theme="light"] .g3d-lab-pill.is-locked,
+html[data-theme="light"] .g3d-lab-pill.is-locked {
+  color: #B53D0E;
+  border-color: rgba(181, 61, 14, 0.48);
+  background-color: rgba(200, 75, 23, 0.10);
+}
+
+[data-theme="light"] .g3d-lab-pill.is-detuned,
+html[data-theme="light"] .g3d-lab-pill.is-detuned {
+  color: #9A4407;
+  border-color: rgba(154, 68, 7, 0.45);
+  background-color: rgba(217, 119, 6, 0.10);
+}
+
+#g3d-bunch-canvas,
+#g3d-res-canvas {
+  display: block;
+  width: 100%;
+  height: 148px;
+}
+
+.g3d-lab-captions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.g3d-lab-captions span {
+  unicode-bidi: isolate;
+}
+
+.g3d-lab-captions-res span:nth-child(2) {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Responsive: Tablet (<= 960px) */
+@media (max-width: 960px) {
+  .g3d-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .g3d-viewport {
+    height: 390px;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .g3d-lab-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .g3d-lab-bunching {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+}
+
+/* Responsive: Mobile (<= 768px) — zero horizontal overflow or mid-word tab clipping at 390px */
+@media (max-width: 768px) {
+  .g3d-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .g3d-cam-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .g3d-quick-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .g3d-btn {
+    min-height: 44px;
+    min-width: 0;
+    font-size: 12px;
+    padding: 8px 8px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .g3d-viewport {
+    height: 320px;
+  }
+
+  .g3d-panel {
+    padding: 16px;
+  }
+
+  .g3d-lab-card {
+    padding: 14px;
+  }
+
+  #g3d-bunch-canvas,
+  #g3d-res-canvas {
+    height: 128px;
+  }
+
+  .g3d-lab-captions {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g3d-btn,
+  .g3d-coherence-fill {
+    transition: none;
+  }
+}
